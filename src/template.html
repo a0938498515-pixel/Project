@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porsche Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#c3c9cf; --bg2:#d5dade; --bg3:#e4e8eb; --slab:#8a96a1; --slab2:#5f6b76;
+  --ink:#1d232a; --ink-soft:#4f5964; --line:rgba(29,35,42,.14);
+  --glass:rgba(232,236,240,.62); --glass-b:rgba(255,255,255,.6);
+  --ease:cubic-bezier(.77,0,.18,1); --out:cubic-bezier(.2,.8,.2,1);
+  --gut:40px; --r-s:10px; --r-m:16px; --r-l:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{font-family:'Jost','Futura','Century Gothic','Avenir Next',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.lock{overflow:hidden;height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit}
+
+/* scrollbars: thin, rounded, no arrows */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(29,35,42,.28);border-radius:99px;border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:rgba(29,35,42,.5)}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:rgba(29,35,42,.35) transparent}}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;height:84px;display:flex;align-items:center;gap:40px;padding:0 var(--gut);z-index:30;transition:background .4s,height .4s}
+header.solid{background:rgba(214,219,223,.86);height:70px;box-shadow:0 1px 0 var(--line)}
+.brand{padding:6px 0;font-size:17px;font-weight:500;letter-spacing:.46em;color:var(--ink);text-decoration:none;flex:none;transition:letter-spacing .5s var(--ease)}
+.brand:hover{letter-spacing:.52em}
+nav.top{display:flex;gap:30px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;flex:1}
+nav.top a{text-decoration:none;opacity:.7;padding:6px 0;position:relative;transition:opacity .3s}
+nav.top a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+nav.top a:hover,nav.top a.on{opacity:1}
+nav.top a.on::after{transform:scaleX(1)}
+.lang{display:flex;padding:3px;border-radius:99px;background:rgba(255,255,255,.45);border:1px solid var(--line)}
+.lang button{font-size:11px;letter-spacing:.14em;padding:7px 12px;border-radius:99px;transition:background .3s,color .3s}
+.lang button.on{background:var(--ink);color:#fff}
+.hbtns{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:14px 22px;background:var(--ink);color:#fff;text-decoration:none;border-radius:99px;transition:background .3s}
+.btn:hover{background:#000}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.light:hover{background:#f2f4f5}
+.btn.ghost{background:transparent;border:1px solid currentColor}
+.btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}
+.burger{display:none;width:40px;height:40px}
+.burger span{display:block;width:22px;height:1px;background:var(--ink);margin:6px auto}
+
+/* PAGE TRANSITION */
+.wipe{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden;visibility:hidden}
+.wipe.run{visibility:visible}
+.wipe i{position:absolute;top:-20%;bottom:-20%;width:75vw;transform:skewX(-24deg) translateX(-200vw)}
+.wipe i:nth-child(1){background:var(--slab2);left:0}
+.wipe i:nth-child(2){background:var(--slab);left:30vw}
+.wipe i:nth-child(3){background:var(--bg2);left:60vw}
+
+.page{display:none;min-height:100vh}
+.page.on{display:block}
+.rv{opacity:0;transform:translateY(28px)}
+.page.on .rv.shown{opacity:1;transform:none;transition:opacity 1s var(--out),transform 1s var(--out)}
+
+.eyebrow{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-soft)}
+.h-xl{font-weight:200;font-size:clamp(54px,10vw,168px);line-height:.9;letter-spacing:.01em;text-transform:uppercase}
+.h-l{font-weight:200;font-size:clamp(40px,6vw,92px);line-height:.95;text-transform:uppercase;letter-spacing:.01em}
+.h-m{font-weight:300;font-size:clamp(26px,3vw,40px);line-height:1.1}
+.lead{font-size:16px;line-height:1.6;color:var(--ink-soft);max-width:520px}
+.wrap{padding:0 var(--gut);max-width:1440px;margin:0 auto}
+.glass{background:var(--glass);backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%);border:1px solid var(--glass-b);box-shadow:0 30px 80px rgba(20,26,32,.16);border-radius:var(--r-l)}
+.slabs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.slabs i{position:absolute;top:-10%;bottom:-10%;transform:skewX(-24deg);mix-blend-mode:multiply}
+.photo-bg{position:absolute;inset:0;background-size:cover;background-position:center;will-change:transform}
+.num-big{font-weight:200;font-size:88px;line-height:.9}
+.credit-mini{position:absolute;right:var(--gut);bottom:12px;font-size:10px;color:rgba(255,255,255,.85);z-index:3}
+.toast{position:fixed;left:50%;top:24px;transform:translate(-50%,-300%);z-index:80;background:var(--ink);color:#fff;padding:16px 24px;font-size:13px;line-height:1.5;max-width:min(560px,90vw);border-radius:var(--r-m);transition:transform .6s var(--ease)}
+.toast.show{transform:translate(-50%,0)}
+
+.field{display:block;margin-bottom:16px}
+.field>span{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+.field input:not([type=range]),.field select{width:100%;padding:13px 14px;border:1px solid var(--line);background:rgba(255,255,255,.55);outline:none;border-radius:12px;appearance:none;-webkit-appearance:none;transition:border-color .3s,background .3s}
+.field input:not([type=range]):focus,.field select:focus{border-color:var(--ink);background:rgba(255,255,255,.85)}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231d232a' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:2px;background:var(--line);outline:none;margin:14px 0 6px;border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ink);cursor:pointer;border:3px solid #fff;box-shadow:0 0 0 1px var(--ink)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--ink);cursor:pointer;border:3px solid #fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 18px;border:1px solid var(--line);background:rgba(255,255,255,.35);font-size:13px;border-radius:99px;transition:.25s}
+.chip:hover{background:rgba(255,255,255,.7)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.tabs button{padding:0 0 12px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.55;position:relative}
+.tabs button.on{opacity:1}
+.tabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink)}
+
+/* HOME */
+#p-home .hero{position:relative;height:100vh;min-height:640px;overflow:hidden;background:linear-gradient(180deg,#8a8a8a 0%,#b3b3b3 50%,#dcdcdc 100%)}
+#p-home .hero .photo-bg{transform:scale(1.1);opacity:.9}
+#p-home .hero-car{position:absolute;right:-1vw;bottom:9vh;width:min(68vw,1250px);aspect-ratio:736/412;background-size:contain;background-repeat:no-repeat;background-position:center;z-index:1;
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 55%,#000 66%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 55%,#000 66%,transparent 100%)}
+#p-home .hero .tint{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(195,201,207,.85) 0%,rgba(195,201,207,.45) 30%,rgba(195,201,207,0) 50%)}
+#p-home .hero .slabs{z-index:1}
+#p-home .hero .slabs i:nth-child(1){left:55%;width:22vw;background:var(--slab);opacity:.28}
+#p-home .hero .slabs i:nth-child(2){left:70%;width:10vw;background:var(--slab2);opacity:.3;top:50%}
+#p-home .hero-in{position:absolute;left:var(--gut);top:50%;transform:translateY(-44%);z-index:2;max-width:min(980px,92vw)}
+#p-home .hero-in .h-xl{font-size:clamp(48px,8.2vw,132px)}
+#p-home .hero-in .h-xl .ln{display:block;overflow:hidden}
+#p-home .hero-in .h-xl .ln>span{display:inline-block}
+#p-home .hero-in .lead{margin:24px 0 34px}
+#p-home .hero-in .acts{display:flex;gap:10px;flex-wrap:wrap}
+#p-home .hero-foot{position:absolute;left:var(--gut);right:var(--gut);bottom:36px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;color:var(--ink)}
+#p-home .scroll{font-size:10px;letter-spacing:.3em;text-transform:uppercase;display:flex;align-items:center;gap:14px}
+#p-home .scroll i{display:block;width:1px;height:46px;background:rgba(29,35,42,.25);position:relative;overflow:hidden}
+#p-home .scroll i::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--ink);animation:drip 2s infinite var(--ease)}
+@keyframes drip{to{top:100%}}
+#p-home .hero-spec{display:flex;gap:44px;text-align:center}
+#p-home .hero-spec .v{font-size:20px}
+#p-home .hero-spec .k{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.8;margin-top:4px}
+
+.sec{padding:120px 0;position:relative}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:50px;flex-wrap:wrap}
+.grid-models{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mcard{position:relative;aspect-ratio:4/3;overflow:hidden;background:#aab3ba;text-align:left;color:#fff;isolation:isolate;border-radius:var(--r-l);text-decoration:none}
+.mcard .im{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1.4s var(--out)}
+.mcard::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,25,30,.72),rgba(20,25,30,0) 55%);z-index:1}
+.mcard .tx{position:absolute;left:22px;right:22px;bottom:20px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end}
+.mcard .n{font-weight:300;font-size:26px}
+.mcard .s{font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.85;margin-top:4px}
+.mcard .go{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.6);display:grid;place-items:center;transition:background .4s,transform .4s;flex:none}
+.mcard .go svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:1.5}
+.mcard:hover .im{transform:scale(1.07)}
+.mcard:hover .go{background:#fff;transform:rotate(-45deg)}
+.mcard:hover .go svg{stroke:var(--ink)}
+.mcard .idx{position:absolute;top:18px;left:22px;z-index:2;font-size:11px;letter-spacing:.2em}
+
+.band{position:relative;height:88vh;min-height:560px;overflow:hidden;color:#fff;background:#3b444c}
+.band .photo-bg{inset:-10% 0}
+.band .tint{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,25,30,.75),rgba(20,25,30,.1) 70%)}
+.band .in{position:absolute;left:var(--gut);top:50%;transform:translateY(-50%);z-index:2;max-width:640px}
+.band .stats{display:flex;gap:48px;margin:34px 0}
+.band .stats .v{font-weight:200;font-size:52px;line-height:1}
+.band .stats .k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.8;margin-top:6px}
+
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tcard{padding:34px 30px 30px;background:var(--bg3);text-decoration:none;display:flex;flex-direction:column;gap:14px;min-height:280px;position:relative;overflow:hidden;border-radius:var(--r-l);transition:background .5s}
+.tcard::before{content:"";position:absolute;right:-30%;top:-20%;bottom:-20%;width:40%;background:var(--slab);opacity:.12;transform:skewX(-24deg) translateX(60%);transition:transform .8s var(--ease)}
+.tcard:hover{background:#fff}
+.tcard:hover::before{transform:skewX(-24deg) translateX(0)}
+.tcard .no{font-weight:200;font-size:54px;line-height:1;color:var(--slab)}
+.tcard .h-m{font-size:28px}
+.tcard p{font-size:14px;line-height:1.6;color:var(--ink-soft);flex:1}
+.tcard .more{font-size:11px;letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.tcard .more svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5;transition:transform .4s}
+.tcard:hover .more svg{transform:translateX(6px)}
+
+footer{background:var(--ink);color:rgba(255,255,255,.8);padding:70px 0 40px;font-size:13px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
+footer .brand{color:#fff;font-size:15px;padding:0;display:inline-block;margin-bottom:20px}
+footer h4{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#fff;font-weight:500;margin-bottom:16px}
+footer a{display:block;text-decoration:none;opacity:.7;margin-bottom:10px}
+footer a:hover{opacity:1}
+footer .disc{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:11px;line-height:1.6;opacity:.6}
+
+/* MODELS (configurator) */
+#p-models{position:fixed;inset:0;overflow:hidden;min-height:0}
+.stage{position:absolute;inset:0;perspective:1400px;perspective-origin:50% 0%;overflow:hidden;background:linear-gradient(135deg,var(--bg2),var(--bg))}
+.shot{position:absolute;inset:0;transform-origin:50% 100%;will-change:transform,opacity}
+/* soft backdrop: a small pre-blurred copy of the photo (no heavy CSS blur) */
+.shot .bgl{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:.55}
+/* the sharp photo is sized to its own aspect ratio, so the soft fade follows the photo edges (no straight lines) */
+.shot .car{position:absolute;left:44%;top:calc(50% + 36px);transform:translate(-50%,-50%);aspect-ratio:var(--ar);
+  width:min(96vw,calc((100vh - 80px) * var(--ar)));background-size:cover;background-position:center;
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,rgba(0,0,0,.55) 78%,transparent 100%);
+  mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,rgba(0,0,0,.55) 78%,transparent 100%)}
+#p-models .tint{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(195,201,207,.75) 0%,rgba(195,201,207,.35) 24%,rgba(195,201,207,0) 42%),
+   linear-gradient(0deg,rgba(29,35,42,.55) 0%,rgba(29,35,42,0) 30%),
+   linear-gradient(180deg,rgba(195,201,207,.65) 0%,rgba(195,201,207,0) 20%)}
+#p-models .slab{position:absolute;pointer-events:none;mix-blend-mode:multiply}
+#p-models .slab.a{top:-10%;bottom:-10%;left:50%;width:22vw;background:var(--slab);opacity:.24;transform:skewX(-24deg)}
+#p-models .slab.b{top:58%;bottom:-10%;left:38%;width:16vw;background:var(--slab2);opacity:.3;transform:skewX(-24deg)}
+.flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.6),transparent 60%);opacity:0}
+.rail{position:absolute;left:var(--gut);top:112px;z-index:5;display:flex;flex-direction:column;gap:9px}
+.rail button{display:flex;align-items:center;gap:12px;opacity:.55;transition:opacity .3s}
+.rail button:hover,.rail button.on{opacity:1}
+.rail .th{width:62px;height:34px;overflow:hidden;background:#aeb6bd;background-size:cover;background-position:center;box-shadow:0 4px 14px rgba(0,0,0,.1);border-radius:8px}
+.rail .ln{width:0;height:1px;background:var(--ink);transition:width .5s var(--ease)}
+.rail button.on .ln{width:28px}
+.rail .nm{font-size:11px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translateX(-6px);transition:.4s}
+.rail button.on .nm,.rail button:hover .nm{opacity:1;transform:none}
+.cfg-hero{position:absolute;left:var(--gut);top:clamp(380px,45vh,470px);z-index:4;max-width:58vw;pointer-events:none}
+.filters{display:flex;gap:6px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px;pointer-events:auto}
+.filters button{opacity:.6;padding:6px 14px;border-radius:99px;transition:.3s}
+.filters button.on{opacity:1;background:var(--ink);color:#fff}
+.from{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+.title{font-weight:200;font-size:clamp(46px,8vw,138px);line-height:.95;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden;padding-bottom:4px}
+.title .ch{display:inline-block}
+.sub{margin-top:12px;font-size:14px;letter-spacing:.04em;color:var(--ink-soft);max-width:440px;line-height:1.5}
+.counter{position:absolute;left:var(--gut);bottom:44px;z-index:4;display:flex;align-items:flex-start;gap:10px;color:#fff}
+.counter .of{font-size:12px;letter-spacing:.14em;margin-top:8px;opacity:.85}
+.specs{position:absolute;left:calc(50% - 190px);bottom:44px;transform:translateX(-50%);z-index:4;display:flex;gap:46px;color:#fff;text-align:center}
+.spec svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.4;margin:0 auto 6px;display:block}
+.spec .v{font-size:17px;letter-spacing:.04em;white-space:nowrap}
+.spec .k{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.8;margin-top:4px;white-space:nowrap}
+.arrows button{position:absolute;top:50%;z-index:5;width:46px;height:46px;border:1px solid rgba(29,35,42,.25);border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.4);transition:background .3s}
+.arrows button:hover{background:rgba(255,255,255,.75)}
+.arrows svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.5}
+.arrows .p{right:476px}
+.arrows .n{right:420px}
+.panel{position:absolute;top:96px;right:20px;bottom:20px;width:380px;z-index:6;display:flex;flex-direction:column;overflow:hidden}
+.panel .head{padding:24px 26px 10px}
+.panel h2{font-weight:300;font-size:26px;margin-top:4px}
+.panel .body{flex:1;overflow:auto;padding:6px 16px 22px 26px;margin-right:4px;overscroll-behavior:contain;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18px,#000 calc(100% - 28px),transparent 100%)}
+.psec{margin-top:22px}
+.psec h3{font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;margin-bottom:10px;color:var(--ink-soft)}
+.trim{width:100%;text-align:left;display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:14px;margin-bottom:8px;border:1px solid var(--line);background:rgba(255,255,255,.3);border-radius:var(--r-m);transition:.3s}
+.trim:hover{background:rgba(255,255,255,.6)}
+.trim.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.trim .tn{font-size:15px}
+.trim .tp{font-size:13px;text-align:right}
+.trim .td{grid-column:1/-1;font-size:11px;letter-spacing:.04em;opacity:.7}
+.colors{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(29,35,42,.2);transition:.25s}
+.sw.on{box-shadow:0 0 0 2px var(--ink);transform:scale(1.08)}
+.cname{font-size:12px;margin-top:8px;color:var(--ink-soft)}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid rgba(29,35,42,.1)}
+.opt .bx{flex:none;width:18px;height:18px;border:1px solid rgba(29,35,42,.4);display:grid;place-items:center;border-radius:6px;transition:.2s}
+.opt.on .bx{background:var(--ink);border-color:var(--ink)}
+.opt .bx svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2;opacity:0}
+.opt.on .bx svg{opacity:1}
+.opt .ot{flex:1;font-size:13px}
+.opt .ot small{display:block;font-size:11px;color:var(--ink-soft)}
+.opt .pr{font-size:12px;white-space:nowrap}
+.panel .foot{padding:16px 26px 22px;border-top:1px solid var(--line);background:rgba(255,255,255,.3)}
+.total{display:flex;justify-content:space-between;align-items:baseline}
+.total .v{font-size:26px;font-weight:300}
+.panel .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.panel .acts .btn{justify-content:center;padding:14px 8px;font-size:10px;letter-spacing:.12em;text-align:center}
+.note{font-size:10px;color:var(--ink-soft);margin-top:10px;line-height:1.4}
+#p-models .credit-mini{right:420px}
+
+/* INNER PAGES */
+.ihero{position:relative;height:72vh;min-height:520px;overflow:hidden;background:var(--bg2)}
+.ihero .tint{position:absolute;inset:0;background:linear-gradient(90deg,rgba(195,201,207,.94) 0%,rgba(195,201,207,.7) 36%,rgba(195,201,207,.05) 70%),linear-gradient(0deg,rgba(195,201,207,1) 0%,rgba(195,201,207,0) 30%)}
+.ihero .slabs i:nth-child(1){left:58%;width:20vw;background:var(--slab);opacity:.25}
+.ihero .slabs i:nth-child(2){left:46%;width:12vw;background:var(--slab2);opacity:.28;top:60%}
+.ihero .in{position:absolute;left:var(--gut);bottom:90px;z-index:2;max-width:720px}
+.ihero .in .lead{margin-top:20px}
+.ihero .pnum{position:absolute;right:var(--gut);bottom:80px;z-index:2;color:#fff;text-align:right}
+.ihero .pnum .of{font-size:11px;letter-spacing:.2em}
+
+.split{display:grid;grid-template-columns:1fr 440px;gap:60px;align-items:start}
+.card{padding:32px}
+.kv{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv b{font-weight:400}
+.pay{display:flex;align-items:baseline;gap:10px;margin:8px 0 4px}
+.pay .v{font-weight:200;font-size:64px;line-height:1}
+.pay .u{font-size:13px;color:var(--ink-soft)}
+.rangehead{display:flex;justify-content:space-between;font-size:13px}
+.rangehead b{font-weight:400}
+.fineprint{font-size:11px;color:var(--ink-soft);line-height:1.5;margin-top:14px}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
+.feat div{padding:24px;border:1px solid var(--line);background:rgba(255,255,255,.25);border-radius:var(--r-m)}
+.feat h4{font-weight:400;font-size:17px;margin-bottom:8px}
+.feat p{font-size:13px;line-height:1.6;color:var(--ink-soft)}
+
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.svc{padding:34px 30px;min-height:230px;display:flex;flex-direction:column;gap:12px;border-radius:var(--r-l);background:rgba(255,255,255,.28);border:1px solid var(--line);transition:background .5s}
+.svc:hover{background:rgba(255,255,255,.6)}
+.svc svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.2}
+.svc h4{font-weight:300;font-size:22px}
+.svc p{font-size:13px;line-height:1.6;color:var(--ink-soft);flex:1}
+.svc .pick{align-self:flex-start;font-size:10px;letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:3px}
+
+.steps{display:flex;margin-bottom:30px;border-bottom:1px solid var(--line)}
+.steps div{flex:1;padding:0 0 14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.45;position:relative;transition:opacity .4s}
+.steps div.on{opacity:1}
+.steps div::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.steps div.on::after{transform:scaleX(1)}
+.step{display:none}
+.step.on{display:block;animation:stepin .7s var(--out)}
+@keyframes stepin{from{opacity:0;transform:translateX(30px)}}
+.pick-models{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pm{border:1px solid var(--line);background:rgba(255,255,255,.3);text-align:left;overflow:hidden;border-radius:var(--r-m);transition:.3s}
+.pm .im{aspect-ratio:16/10;background-size:cover;background-position:center;transition:transform 1s var(--out)}
+.pm span{display:block;padding:10px 12px;font-size:13px}
+.pm:hover .im{transform:scale(1.06)}
+.pm.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.pm.on span{background:var(--ink);color:#fff}
+.stepnav{display:flex;justify-content:space-between;margin-top:26px;gap:10px}
+.summary{font-size:14px;line-height:1.8}
+
+.tl{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:40px 0;border-top:1px solid var(--line);align-items:baseline}
+.tl .y{font-weight:200;font-size:64px;line-height:1;color:var(--slab2)}
+.tl h4{font-weight:300;font-size:26px;margin-bottom:8px}
+.tl p{font-size:15px;line-height:1.6;color:var(--ink-soft);max-width:620px}
+.credits{font-size:12px;line-height:1.7;color:var(--ink-soft)}
+.credits li{list-style:none;padding:8px 0;border-bottom:1px solid var(--line)}
+
+/* RESPONSIVE */
+@media (max-width:1100px){
+  .grid-models{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  :root{--gut:16px}
+  header{height:64px;gap:12px}
+  .brand{font-size:13px;letter-spacing:.36em}
+  .burger{display:block}
+  .lang{margin-left:auto}
+  nav.top{position:fixed;inset:64px 0 auto 0;flex-direction:column;gap:0;background:rgba(214,219,223,.97);padding:10px 16px 20px;border-radius:0 0 var(--r-l) var(--r-l);transform:translateY(-130%);transition:transform .6s var(--ease)}
+  nav.top a{padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}
+  nav.top a::after{display:none}
+  body.menu nav.top{transform:none}
+  .hbtns{display:none}
+  .grid-models,.trio,.svc-grid,.feat{grid-template-columns:1fr}
+  .pick-models{grid-template-columns:repeat(2,1fr)}
+  .sec{padding:80px 0}
+  #p-home .hero-car{right:-4vw;left:-4vw;width:auto;top:90px;bottom:auto}
+  #p-home .hero-in{top:auto;bottom:140px;transform:none}
+  #p-home .hero-spec{display:none}
+  #p-home .hero .tint{background:linear-gradient(0deg,rgba(195,201,207,.95) 0%,rgba(195,201,207,.8) 55%,rgba(195,201,207,.2) 85%)}
+  .band .stats{gap:24px}
+  .band .stats .v{font-size:38px}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .tl{grid-template-columns:1fr;gap:10px}
+  .ihero .pnum{display:none}
+  .card{padding:22px}
+  .pay .v{font-size:48px}
+  #p-models{position:relative;inset:auto;overflow:visible}
+  body.lock{overflow:auto;height:auto}
+  .stage-wrap{position:relative;height:88vh}
+  .shot .car{left:50%;top:50%;width:min(112vw,calc(62vh * var(--ar)))}
+  .rail{top:76px;flex-direction:row;gap:6px}
+  .rail .nm,.rail .ln{display:none}
+  .rail .th{width:44px;height:26px}
+  .cfg-hero{top:126px;max-width:calc(100vw - 32px)}
+  .title{font-size:12.5vw;white-space:normal}
+  .sub{font-size:13px}
+  .counter{bottom:110px}
+  .counter .num-big{font-size:54px}
+  .specs{left:16px;right:16px;transform:none;bottom:24px;gap:10px;justify-content:space-between}
+  .arrows button{top:auto;bottom:118px}
+  .arrows .p{right:70px}
+  .arrows .n{right:16px}
+  .panel{position:relative;top:auto;right:auto;bottom:auto;width:auto;margin:12px}
+  .panel .body{overflow:visible;-webkit-mask-image:none;mask-image:none}
+  #p-models .credit-mini{right:16px;bottom:4px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <a class="brand" href="#/home" data-go="home">PORSCHE</a>
+  <nav class="top" id="nav">
+    <a href="#/home" data-go="home" data-t="nav.home"></a>
+    <a href="#/models" data-go="models" data-t="nav.models"></a>
+    <a href="#/buy" data-go="buy" data-t="nav.buy"></a>
+    <a href="#/service" data-go="service" data-t="nav.service"></a>
+    <a href="#/drive" data-go="drive" data-t="nav.drive"></a>
+    <a href="#/about" data-go="about" data-t="nav.about"></a>
+  </nav>
+  <div class="lang" id="lang"><button data-lang="ua">UA</button><button data-lang="en">EN</button></div>
+  <div class="hbtns"><a class="btn" href="#/drive" data-go="drive" data-t="nav.drive"></a></div>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+</header>
+
+<div class="wipe" id="wipe"><i></i><i></i><i></i></div>
+
+<!-- HOME -->
+<section class="page" id="p-home">
+  <div class="hero">
+    <div class="photo-bg" id="homeBg"></div>
+    <div class="hero-car" id="homeCar"></div>
+    <div class="slabs"><i></i><i></i></div>
+    <div class="tint"></div>
+    <div class="hero-in">
+      <div class="eyebrow rv" data-t="home.eyebrow"></div>
+      <h1 class="h-xl" id="homeTitle"><span class="ln"><span data-t="home.t1"></span></span><span class="ln"><span data-t="home.t2"></span></span></h1>
+      <p class="lead rv" data-t="home.lead"></p>
+      <div class="acts rv">
+        <a class="btn" href="#/models" data-go="models"><span data-t="home.cta1"></span> <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn light" href="#/drive" data-go="drive" data-t="home.cta2"></a>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <div class="scroll"><i></i><span data-t="home.scroll"></span></div>
+      <div class="hero-spec">
+        <div><div class="v">6</div><div class="k" data-t="home.s1"></div></div>
+        <div><div class="v">3</div><div class="k" data-t="home.s2"></div></div>
+        <div><div class="v" data-t="home.s3v"></div><div class="k">Cayenne Turbo Electric</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow rv" data-t="home.sec1e"></div><h2 class="h-l rv" style="margin-top:12px" data-th="home.sec1h"></h2></div>
+      <p class="lead rv" data-t="home.sec1l"></p>
+    </div>
+    <div class="grid-models" id="homeModels"></div>
+  </div></div>
+
+  <div class="band">
+    <div class="photo-bg" id="bandBg"></div>
+    <div class="tint"></div>
+    <div class="in">
+      <div class="eyebrow rv" style="color:rgba(255,255,255,.75)" data-t="home.bandE"></div>
+      <h2 class="h-l rv" style="margin-top:12px">Taycan<br>Turbo GT</h2>
+      <div class="stats rv">
+        <div><div class="v" data-count="1034">0</div><div class="k" data-t="home.bk1"></div></div>
+        <div><div class="v" data-count="2.3" data-dec="1">0</div><div class="k" data-t="home.bk2"></div></div>
+        <div><div class="v" data-count="290">0</div><div class="k" data-t="home.bk3"></div></div>
+      </div>
+      <a class="btn light rv" href="#/models?m=1" data-go="models" data-model="1" data-t="home.bandBtn"></a>
+    </div>
+    <div class="credit-mini" data-credit="taycan"></div>
+  </div>
+
+  <div class="sec"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow rv" data-t="home.sec3e"></div><h2 class="h-l rv" style="margin-top:12px" data-th="home.sec3h"></h2></div></div>
+    <div class="trio">
+      <a class="tcard rv" href="#/buy" data-go="buy"><div class="no">01</div><div class="h-m" data-t="nav.buy"></div><p data-t="home.c1"></p><div class="more"><span data-t="home.c1m"></span> <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a>
+      <a class="tcard rv" href="#/service" data-go="service"><div class="no">02</div><div class="h-m" data-t="nav.service"></div><p data-t="home.c2"></p><div class="more"><span data-t="home.c2m"></span> <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a>
+      <a class="tcard rv" href="#/drive" data-go="drive"><div class="no">03</div><div class="h-m" data-t="nav.drive"></div><p data-t="home.c3"></p><div class="more"><span data-t="home.c3m"></span> <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a>
+    </div>
+  </div></div>
+  <div class="foot-slot"></div>
+</section>
+
+<!-- MODELS -->
+<section class="page" id="p-models">
+  <div class="stage-wrap">
+    <div class="stage" id="stage"></div>
+    <div class="slab a" id="slabA"></div>
+    <div class="slab b" id="slabB"></div>
+    <div class="tint"></div>
+    <div class="flash" id="flash"></div>
+    <div class="rail" id="rail"></div>
+    <div class="cfg-hero">
+      <div class="filters" id="filters">
+        <button data-f="all" class="on" data-t="f.all"></button><button data-f="sport" data-t="f.sport"></button><button data-f="ev" data-t="f.ev"></button><button data-f="suv">SUV</button>
+      </div>
+      <div class="from" id="from"></div>
+      <h1 class="title" id="title"></h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="counter"><div class="num-big" id="num">01</div><div class="of" id="of">/ 06</div></div>
+    <div class="specs">
+      <div class="spec"><svg viewBox="0 0 24 24"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4-5"/></svg><div class="v" id="sPow">—</div><div class="k" data-t="sp.pow"></div></div>
+      <div class="spec"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg><div class="v" id="sAcc">—</div><div class="k" data-t="sp.acc"></div></div>
+      <div class="spec"><svg viewBox="0 0 24 24"><path d="M3 12h13M12 7l5 5-5 5M20 5v14"/></svg><div class="v" id="sTop">—</div><div class="k" data-t="sp.top"></div></div>
+    </div>
+    <div class="arrows">
+      <button class="p" id="prev" aria-label="Prev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="n" id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="credit-mini" id="cfgCredit"></div>
+  </div>
+  <aside class="panel glass">
+    <div class="head"><div class="eyebrow" data-t="cfg.eyebrow"></div><h2 id="pTitle">—</h2></div>
+    <div class="body" id="pBody">
+      <div class="psec"><h3 data-t="cfg.trim"></h3><div id="trims"></div></div>
+      <div class="psec"><h3 data-t="cfg.paint"></h3><div class="colors" id="colors"></div><div class="cname" id="cname"></div></div>
+      <div class="psec"><h3 data-t="cfg.opts"></h3><div id="opts"></div></div>
+      <div class="psec"><h3 data-t="cfg.svcs"></h3><div id="svcs"></div></div>
+    </div>
+    <div class="foot">
+      <div class="total"><span class="eyebrow" data-t="cfg.total"></span><span class="v" id="total">—</span></div>
+      <div class="acts"><a class="btn light" href="#/buy" id="toBuy" data-t="cfg.toBuy"></a><a class="btn" href="#/drive" id="toDrive" data-t="nav.drive"></a></div>
+      <div class="note" data-t="cfg.note"></div>
+    </div>
+  </aside>
+</section>
+
+<!-- BUY -->
+<section class="page" id="p-buy">
+  <div class="ihero">
+    <div class="photo-bg" data-bg="xmac" style="background-position:70% 50%"></div>
+    <div class="slabs"><i></i><i></i></div>
+    <div class="tint"></div>
+    <div class="in"><div class="eyebrow rv" data-t="buy.e"></div><h1 class="h-xl rv" style="margin-top:10px" data-t="nav.buy"></h1><p class="lead rv" data-t="buy.lead"></p></div>
+    <div class="pnum"><div class="num-big">03</div><div class="of">/ 06</div></div>
+    <div class="credit-mini" data-credit="xmac"></div>
+  </div>
+  <div class="sec" style="padding-top:60px"><div class="wrap split">
+    <div>
+      <div class="tabs rv" id="buyTabs"><button class="on" data-tab="credit" data-t="buy.tLoan"></button><button data-tab="lease" data-t="buy.tLease"></button><button data-tab="trade">Trade‑in</button></div>
+      <div id="buyCalc" class="rv">
+        <label class="field"><span data-t="buy.model"></span><select id="bModel"></select></label>
+        <div class="field"><div class="rangehead"><span class="eyebrow" data-t="buy.down"></span><b id="bDownV"></b></div><input type="range" id="bDown" min="0" max="50" step="5" value="20"></div>
+        <div class="field"><div class="rangehead"><span class="eyebrow" data-t="buy.term"></span><b id="bTermV"></b></div><input type="range" id="bTerm" min="12" max="72" step="12" value="36"></div>
+        <div class="field" id="bResWrap" style="display:none"><div class="rangehead"><span class="eyebrow" data-t="buy.res"></span><b id="bResV"></b></div><input type="range" id="bRes" min="20" max="50" step="5" value="35"></div>
+        <div class="feat">
+          <div><h4 data-t="buy.f1h"></h4><p data-t="buy.f1p"></p></div>
+          <div><h4 data-t="buy.f2h"></h4><p data-t="buy.f2p"></p></div>
+        </div>
+      </div>
+      <div id="buyTrade" style="display:none">
+        <label class="field"><span data-t="buy.tCar"></span><input id="tCar" data-tp="buy.tCarP"></label>
+        <label class="field"><span data-t="buy.tYear"></span><input id="tYear" type="number" min="1990" max="2026" placeholder="2019"></label>
+        <label class="field"><span data-t="buy.tKm"></span><input id="tKm" type="number" min="0" placeholder="60000"></label>
+        <button class="btn" id="tSend" data-t="buy.tSend"></button>
+        <p class="fineprint" data-t="buy.tNote"></p>
+      </div>
+    </div>
+    <div class="card glass rv" id="buyCard">
+      <div class="eyebrow" id="bKind"></div>
+      <div class="pay"><span class="v" id="bPay">—</span><span class="u" data-t="buy.perMo"></span></div>
+      <div class="kv"><span data-t="buy.price"></span><b id="bPrice">—</b></div>
+      <div class="kv"><span data-t="buy.down"></span><b id="bDownE">—</b></div>
+      <div class="kv"><span data-t="buy.fin"></span><b id="bFin">—</b></div>
+      <div class="kv"><span data-t="buy.rate"></span><b data-t="buy.rateV"></b></div>
+      <button class="btn" style="width:100%;justify-content:center;margin-top:24px" id="bSend" data-t="buy.send"></button>
+      <p class="fineprint" data-t="buy.demo"></p>
+    </div>
+  </div></div>
+  <div class="foot-slot"></div>
+</section>
+
+<!-- SERVICE -->
+<section class="page" id="p-service">
+  <div class="ihero">
+    <div class="photo-bg" data-bg="x911" style="background-position:70% 60%"></div>
+    <div class="slabs"><i></i><i></i></div>
+    <div class="tint"></div>
+    <div class="in"><div class="eyebrow rv" data-t="svc.e"></div><h1 class="h-xl rv" style="margin-top:10px" data-t="nav.service"></h1><p class="lead rv" data-t="svc.lead"></p></div>
+    <div class="pnum"><div class="num-big">04</div><div class="of">/ 06</div></div>
+    <div class="credit-mini" data-credit="x911"></div>
+  </div>
+  <div class="sec" style="padding-top:60px"><div class="wrap"><div class="svc-grid" id="svcGrid"></div></div></div>
+  <div class="sec" style="padding-top:0"><div class="wrap split">
+    <div><div class="eyebrow rv" data-t="svc.fe"></div><h2 class="h-l rv" style="margin-top:12px" data-th="svc.fh"></h2><p class="lead rv" style="margin-top:20px" data-t="svc.fl"></p></div>
+    <form class="card glass rv" id="svcForm" onsubmit="return false">
+      <label class="field"><span data-t="svc.model"></span><select id="sModel"></select></label>
+      <label class="field"><span data-t="svc.type"></span><select id="sType"></select></label>
+      <label class="field"><span data-t="svc.date"></span><input type="date" id="sDate"></label>
+      <label class="field"><span data-t="f.name"></span><input id="sName" data-tp="f.nameP"></label>
+      <label class="field"><span data-t="f.phone"></span><input id="sPhone" type="tel" data-tp="f.phoneP"></label>
+      <button class="btn" style="width:100%;justify-content:center" id="sSend" data-t="svc.send"></button>
+      <p class="fineprint" data-t="f.demo"></p>
+    </form>
+  </div></div>
+  <div class="foot-slot"></div>
+</section>
+
+<!-- TEST DRIVE -->
+<section class="page" id="p-drive">
+  <div class="ihero">
+    <div class="photo-bg" data-bg="xcay" style="background-position:65% 55%"></div>
+    <div class="slabs"><i></i><i></i></div>
+    <div class="tint"></div>
+    <div class="in"><div class="eyebrow rv" data-t="dr.e"></div><h1 class="h-xl rv" style="margin-top:10px" data-t="nav.drive"></h1><p class="lead rv" data-t="dr.lead"></p></div>
+    <div class="pnum"><div class="num-big">05</div><div class="of">/ 06</div></div>
+    <div class="credit-mini" data-credit="xcay"></div>
+  </div>
+  <div class="sec" style="padding-top:60px"><div class="wrap">
+    <div class="card glass rv" style="max-width:980px;margin:0 auto">
+      <div class="steps" id="dSteps"><div class="on" data-t="dr.s1"></div><div data-t="dr.s2"></div><div data-t="dr.s3"></div></div>
+      <div class="step on" data-s="0"><div class="pick-models" id="dModels"></div></div>
+      <div class="step" data-s="1">
+        <div class="psec"><h3 data-t="dr.date"></h3><div class="chips" id="dDays"></div></div>
+        <div class="psec" style="margin-top:26px"><h3 data-t="dr.time"></h3><div class="chips" id="dTimes"></div></div>
+      </div>
+      <div class="step" data-s="2">
+        <div class="split" style="grid-template-columns:1fr 1fr;gap:30px">
+          <div><label class="field"><span data-t="f.name"></span><input id="dName" data-tp="f.nameP"></label>
+          <label class="field"><span data-t="f.phone"></span><input id="dPhone" type="tel" data-tp="f.phoneP"></label>
+          <label class="field"><span data-t="dr.lic"></span><select id="dLic"><option data-t="dr.lic1"></option><option data-t="dr.lic2"></option></select></label></div>
+          <div class="summary" id="dSum"></div>
+        </div>
+      </div>
+      <div class="stepnav"><button class="btn ghost" id="dBack" data-t="dr.back"></button><button class="btn" id="dNext"></button></div>
+    </div>
+  </div></div>
+  <div class="foot-slot"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="p-about">
+  <div class="ihero">
+    <div class="photo-bg" data-bg="xpan" style="background-position:70% 55%"></div>
+    <div class="slabs"><i></i><i></i></div>
+    <div class="tint"></div>
+    <div class="in"><div class="eyebrow rv" data-t="ab.e"></div><h1 class="h-xl rv" style="margin-top:10px" data-t="nav.about"></h1><p class="lead rv" data-t="ab.lead"></p></div>
+    <div class="pnum"><div class="num-big">06</div><div class="of">/ 06</div></div>
+    <div class="credit-mini" data-credit="xpan"></div>
+  </div>
+  <div class="sec" style="padding-top:40px"><div class="wrap"><div id="tline"></div></div></div>
+  <div class="sec" style="padding-top:0"><div class="wrap">
+    <div class="eyebrow rv" data-t="ab.ce"></div><h2 class="h-m rv" style="margin:10px 0 20px" data-t="ab.ch"></h2>
+    <ul class="credits rv" id="credits"></ul>
+  </div></div>
+  <div class="foot-slot"></div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/*__IMG__*/
+/*__IMGB__*/
+/*__META__*/
+const $=id=>document.getElementById(id);
+
+/* I18N */
+const T={
+ua:{
+ 'nav.home':'Головна','nav.models':'Моделі','nav.buy':'Купівля','nav.service':'Сервіс','nav.drive':'Тест-драйв','nav.about':'Про Porsche',
+ 'home.eyebrow':'Концепт · Модельний ряд 2026','home.t1':'Мистецтво','home.t2':'руху',
+ 'home.lead':'Шість моделей — від атмосферного 718 Cayman GT4 RS до електричних Taycan, Macan і Cayenne. Оберіть свою та зберіть комплектацію.',
+ 'home.cta1':'Обрати модель','home.cta2':'Записатися на тест-драйв','home.scroll':'Гортайте вниз',
+ 'home.s1':'моделей','home.s2':'електромобілі','home.s3v':'до 1156 к.с.',
+ 'home.sec1e':'01 / Модельний ряд','home.sec1h':'Оберіть<br>свій Porsche','home.sec1l':'Натисніть на модель — відкриється конфігуратор з комплектаціями, опціями та послугами.',
+ 'home.bandE':'02 / Електро','home.bk1':'к.с. (Launch Control)','home.bk2':'с до 100 км/год','home.bk3':'км/год максимум','home.bandBtn':'Відкрити в конфігураторі',
+ 'home.sec3e':'03 / Для власників','home.sec3h':'Усе в одному<br>місці',
+ 'home.c1':'Калькулятор кредиту та лізингу, оцінка вашого авто в залік.','home.c1m':'Розрахувати',
+ 'home.c2':'Планове ТО, шини, детейлінг і діагностика. Онлайн-запис за хвилину.','home.c2m':'Записатися',
+ 'home.c3':'Оберіть модель, дату й час — ми підготуємо автомобіль до вашого приїзду.','home.c3m':'Обрати дату',
+ 'card.sub':'від {p} · до {hp} к.с.',
+ 'f.all':'Всі','f.sport':'Спорткари','f.ev':'Електро',
+ 'sp.pow':'Потужність','sp.acc':'0–100 км/год','sp.top':'Макс. швидкість','u.hp':'к.с.','u.kmh':'км/год','u.s':'с',
+ 'cfg.eyebrow':'Конфігуратор','cfg.trim':'Комплектація','cfg.paint':'Колір кузова','cfg.opts':'Опції','cfg.svcs':'Додаткові послуги',
+ 'cfg.total':'Разом, від','cfg.toBuy':'Розрахувати кредит','cfg.note':'Концепт-проєкт, не офіційний сайт. Ціни та характеристики орієнтовні.',
+ 'cfg.from':'від','cfg.free':'без доплати','photo':'Фото',
+ 'buy.e':'Фінансування','buy.lead':'Розрахуйте щомісячний платіж за кредитом чи лізингом і дізнайтеся, скільки можна заощадити з trade‑in.',
+ 'buy.tLoan':'Кредит','buy.tLease':'Лізинг','buy.model':'Модель і комплектація','buy.down':'Перший внесок','buy.term':'Термін','buy.res':'Залишкова вартість',
+ 'buy.f1h':'Гнучкий термін','buy.f1p':'Від 12 до 72 місяців — оберіть комфортний платіж.','buy.f2h':'Без прихованих платежів','buy.f2p':'Усі умови фіксуються в договорі заздалегідь.',
+ 'buy.tCar':'Марка та модель вашого авто','buy.tCarP':'Наприклад, Porsche Macan S','buy.tYear':'Рік випуску','buy.tKm':'Пробіг, км','buy.tSend':'Запросити оцінку',
+ 'buy.tNote':'Точну вартість визначає дилер після огляду автомобіля.',
+ 'buy.kLoan':'Щомісячний платіж','buy.kLease':'Лізинговий платіж','buy.perMo':'€ / міс.','buy.price':'Вартість','buy.fin':'Сума фінансування',
+ 'buy.rate':'Ставка (умовна)','buy.rateV':'7,9% річних','buy.send':'Надіслати заявку','buy.demo':'Демо-розрахунок. Ставка умовна й не є офертою.','u.mo':'міс.',
+ 'buy.toast':'Заявка (демо): {t}, платіж ≈ {p} € на місяць. Менеджер зв’яжеться з вами.','buy.tErr':'Вкажіть марку та модель вашого авто.',
+ 'buy.tToast':'Запит на оцінку (демо): {c}{y}. Запросимо вас на огляд.','buy.yr':', {y} р.',
+ 'svc.e':'Для власників','svc.lead':'Обслуговування за стандартами виробника, оригінальні запчастини та сертифіковані фахівці.',
+ 'svc.pick':'Записатися','svc.fe':'Онлайн-запис','svc.fh':'Запишіться<br>на сервіс','svc.fl':'Оберіть послугу ліворуч або у формі. Ми зателефонуємо, щоб підтвердити час.',
+ 'svc.model':'Модель','svc.type':'Послуга','svc.date':'Бажана дата','svc.send':'Записатися','svc.other':'Інша модель Porsche',
+ 'svc.err':'Заповніть дату, ім’я та телефон.','svc.toast':'Запис (демо): {s} для {m}, {d}. Ми зателефонуємо для підтвердження.',
+ 'f.name':'Ім’я','f.nameP':'Ваше ім’я','f.phone':'Телефон','f.phoneP':'+380 67 000 00 00','f.demo':'Демо-форма: дані нікуди не надсилаються.',
+ 'dr.e':'Відчуйте самі','dr.lead':'Три кроки: модель, час, контакти.','dr.s1':'1 · Модель','dr.s2':'2 · Дата й час','dr.s3':'3 · Контакти',
+ 'dr.date':'Дата','dr.time':'Час','dr.lic':'Посвідчення водія','dr.lic1':'Так, стаж понад 2 роки','dr.lic2':'Так, стаж менше 2 років',
+ 'dr.back':'Назад','dr.next':'Далі','dr.book':'Записатися','dr.your':'Ваш запис','dr.dur':'Тривалість ≈ 45 хвилин. Візьміть із собою посвідчення водія.',
+ 'dr.eM':'Оберіть модель.','dr.eT':'Оберіть дату й час.','dr.eC':'Вкажіть ім’я та телефон.',
+ 'dr.toast':'Тест-драйв (демо): {m}, {d} о {t}. До зустрічі, {n}!',
+ 'ab.e':'З 1931 року','ab.lead':'Кілька ключових віх історії марки зі Штутгарта.','ab.ce':'Фотографії','ab.ch':'Автори та ліцензії',
+ 'owner':'зображення надане власником сайту','homeL':'Головна',
+ 'ft.about':'Концепт-сайт, створений з навчальною метою.','ft.models':'Моделі','ft.owners':'Власникам','ft.company':'Компанія','ft.credits':'Автори фото',
+ 'ft.disc':'Це неофіційний концепт-проєкт, не пов’язаний з Porsche AG. Назви моделей належать їхнім правовласникам. Ціни, характеристики та ставки орієнтовні. Фотографії — Wikimedia Commons, ліцензії CC BY / CC BY‑SA (автори вказані на сторінці «Про Porsche»).'
+},
+en:{
+ 'nav.home':'Home','nav.models':'Models','nav.buy':'Buy','nav.service':'Service','nav.drive':'Test drive','nav.about':'About Porsche',
+ 'home.eyebrow':'Concept · 2026 line-up','home.t1':'The art','home.t2':'of motion',
+ 'home.lead':'Six models — from the naturally aspirated 718 Cayman GT4 RS to the electric Taycan, Macan and Cayenne. Pick yours and build your spec.',
+ 'home.cta1':'Choose a model','home.cta2':'Book a test drive','home.scroll':'Scroll down',
+ 'home.s1':'models','home.s2':'electric cars','home.s3v':'up to 1,156 PS',
+ 'home.sec1e':'01 / Line-up','home.sec1h':'Choose<br>your Porsche','home.sec1l':'Tap a model to open the configurator with trims, options and services.',
+ 'home.bandE':'02 / Electric','home.bk1':'PS (Launch Control)','home.bk2':'s 0–100 km/h','home.bk3':'km/h top speed','home.bandBtn':'Open in configurator',
+ 'home.sec3e':'03 / For owners','home.sec3h':'Everything<br>in one place',
+ 'home.c1':'Loan and lease calculator, plus a trade-in valuation of your car.','home.c1m':'Calculate',
+ 'home.c2':'Scheduled maintenance, tyres, detailing and diagnostics. Book online in a minute.','home.c2m':'Book',
+ 'home.c3':'Choose a model, date and time — we’ll have the car ready for you.','home.c3m':'Pick a date',
+ 'card.sub':'from {p} · up to {hp} PS',
+ 'f.all':'All','f.sport':'Sports','f.ev':'Electric',
+ 'sp.pow':'Power','sp.acc':'0–100 km/h','sp.top':'Top speed','u.hp':'PS','u.kmh':'km/h','u.s':'s',
+ 'cfg.eyebrow':'Configurator','cfg.trim':'Trim','cfg.paint':'Paint','cfg.opts':'Options','cfg.svcs':'Extra services',
+ 'cfg.total':'Total, from','cfg.toBuy':'Calculate loan','cfg.note':'Concept project, not an official website. Prices and specs are approximate.',
+ 'cfg.from':'from','cfg.free':'no extra cost','photo':'Photo',
+ 'buy.e':'Financing','buy.lead':'Estimate your monthly loan or lease payment and see how much you can save with a trade-in.',
+ 'buy.tLoan':'Loan','buy.tLease':'Lease','buy.model':'Model and trim','buy.down':'Down payment','buy.term':'Term','buy.res':'Residual value',
+ 'buy.f1h':'Flexible term','buy.f1p':'From 12 to 72 months — choose a payment that suits you.','buy.f2h':'No hidden fees','buy.f2p':'All terms are fixed in the contract upfront.',
+ 'buy.tCar':'Your car’s make and model','buy.tCarP':'e.g. Porsche Macan S','buy.tYear':'Year','buy.tKm':'Mileage, km','buy.tSend':'Request valuation',
+ 'buy.tNote':'The exact value is set by the dealer after inspecting the car.',
+ 'buy.kLoan':'Monthly payment','buy.kLease':'Lease payment','buy.perMo':'€ / mo','buy.price':'Price','buy.fin':'Amount financed',
+ 'buy.rate':'Rate (indicative)','buy.rateV':'7.9% APR','buy.send':'Send request','buy.demo':'Demo estimate. The rate is indicative and not an offer.','u.mo':'mo',
+ 'buy.toast':'Request (demo): {t}, payment ≈ €{p} per month. A sales advisor will contact you.','buy.tErr':'Please enter your car’s make and model.',
+ 'buy.tToast':'Valuation request (demo): {c}{y}. We’ll invite you for an inspection.','buy.yr':' ({y})',
+ 'svc.e':'For owners','svc.lead':'Maintenance to factory standards, genuine parts and certified technicians.',
+ 'svc.pick':'Book','svc.fe':'Online booking','svc.fh':'Book<br>a service','svc.fl':'Pick a service on the left or in the form. We’ll call you to confirm the time.',
+ 'svc.model':'Model','svc.type':'Service','svc.date':'Preferred date','svc.send':'Book now','svc.other':'Other Porsche model',
+ 'svc.err':'Please fill in the date, your name and phone.','svc.toast':'Booking (demo): {s} for {m}, {d}. We’ll call to confirm.',
+ 'f.name':'Name','f.nameP':'Your name','f.phone':'Phone','f.phoneP':'+44 7700 900000','f.demo':'Demo form: no data is sent anywhere.',
+ 'dr.e':'Feel it yourself','dr.lead':'Three steps: model, time, contact details.','dr.s1':'1 · Model','dr.s2':'2 · Date & time','dr.s3':'3 · Contact',
+ 'dr.date':'Date','dr.time':'Time','dr.lic':'Driving licence','dr.lic1':'Yes, over 2 years','dr.lic2':'Yes, under 2 years',
+ 'dr.back':'Back','dr.next':'Next','dr.book':'Book','dr.your':'Your booking','dr.dur':'Duration ≈ 45 minutes. Please bring your driving licence.',
+ 'dr.eM':'Please choose a model.','dr.eT':'Please choose a date and time.','dr.eC':'Please enter your name and phone.',
+ 'dr.toast':'Test drive (demo): {m}, {d} at {t}. See you soon, {n}!',
+ 'ab.e':'Since 1931','ab.lead':'A few milestones in the history of the Stuttgart marque.','ab.ce':'Photography','ab.ch':'Credits and licences',
+ 'owner':'image supplied by the site owner','homeL':'Home',
+ 'ft.about':'A concept website made for learning purposes.','ft.models':'Models','ft.owners':'Owners','ft.company':'Company','ft.credits':'Photo credits',
+ 'ft.disc':'This is an unofficial concept project, not affiliated with Porsche AG. Model names belong to their respective owners. Prices, specs and rates are approximate. Photos from Wikimedia Commons under CC BY / CC BY‑SA (credits on the About page).'
+}};
+let lang='ua';
+try{const s=localStorage.getItem('pc-lang');if(s==='en'||s==='ua')lang=s}catch(e){}
+const t=(k,v)=>{let s=(T[lang][k]??T.ua[k]??k);if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+const L=x=>x&&typeof x==='object'?(x[lang]??x.ua):x;
+const LOC=()=>lang==='ua'?'uk-UA':'en-GB';
+const fmtN=n=>Math.round(n).toLocaleString(LOC());
+const fmt=n=>'€ '+fmtN(n);
+const dec1=n=>n.toLocaleString(LOC(),{minimumFractionDigits:1,maximumFractionDigits:1});
+function toast(s){const e=$('toast');e.textContent=s;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),4200)}
+
+/* DATA */
+const RWD={ua:'Задній привід',en:'RWD'},AWD={ua:'Повний привід',en:'AWD'};
+const MODELS=[
+ {id:'m911',name:'911 Carrera',tags:['sport'],year:'992 · 2024–',sub:{ua:'Задній двигун, опозитна шістка та гібрид T‑Hybrid у версії GTS.',en:'Rear engine, flat-six and T‑Hybrid power in the GTS.'},
+  trims:[{n:'911 Carrera',d:{ua:'3.0 л твін-турбо, задній привід',en:'3.0 L twin-turbo, RWD'},p:122000,hp:394,acc:4.1,top:294},
+         {n:'911 Carrera S',d:{ua:'3.0 л твін-турбо',en:'3.0 L twin-turbo'},p:140000,hp:480,acc:3.5,top:308},
+         {n:'911 Carrera GTS',d:{ua:'3.6 л T‑Hybrid',en:'3.6 L T‑Hybrid'},p:166000,hp:541,acc:3.0,top:312},
+         {n:'911 Turbo S',d:{ua:'3.6 л T‑Hybrid, повний привід',en:'3.6 L T‑Hybrid, AWD'},p:271000,hp:711,acc:2.5,top:322}]},
+ {id:'taycan',name:'Taycan',tags:['sport','ev'],year:'J1.2 · 2024–',sub:{ua:'Електричний спортседан з архітектурою 800 В.',en:'Electric sports saloon with 800 V architecture.'},
+  trims:[{n:'Taycan',d:RWD,p:101000,hp:408,acc:4.8,top:230},{n:'Taycan 4S',d:AWD,p:121000,hp:598,acc:3.7,top:250},
+         {n:'Taycan Turbo',d:AWD,p:174000,hp:884,acc:2.7,top:260},{n:'Taycan Turbo GT',d:{ua:'Найпотужніший серійний Porsche',en:'Most powerful production Porsche'},p:240000,hp:1034,acc:2.3,top:290}]},
+ {id:'macan',name:'Macan Electric',tags:['ev','suv'],year:'XAB · 2024–',sub:{ua:'Перший повністю електричний Macan на платформі PPE.',en:'The first all-electric Macan, built on the PPE platform.'},
+  trims:[{n:'Macan',d:RWD,p:84000,hp:360,acc:5.7,top:220},{n:'Macan 4',d:AWD,p:87000,hp:408,acc:5.2,top:220},
+         {n:'Macan 4S',d:AWD,p:97000,hp:516,acc:4.1,top:240},{n:'Macan Turbo',d:AWD,p:117000,hp:639,acc:3.3,top:260}]},
+ {id:'cayenne',name:'Cayenne Electric',tags:['ev','suv'],year:'2025–',sub:{ua:'Електричний Cayenne: просторий SUV з динамікою суперкара.',en:'The electric Cayenne: a spacious SUV with supercar pace.'},
+  trims:[{n:'Cayenne Electric',d:AWD,p:105000,hp:442,acc:4.8,top:230},{n:'Cayenne Turbo Electric',d:{ua:'Повний привід, до 1156 к.с.',en:'AWD, up to 1,156 PS'},p:165000,hp:1156,acc:2.5,top:260}]},
+ {id:'panamera',name:'Panamera',tags:['sport'],year:'G3 · 2024–',sub:{ua:'Гран турізмо третього покоління: комфорт лімузина й характер спорткара.',en:'Third-generation gran turismo: limousine comfort, sports car character.'},
+  trims:[{n:'Panamera',d:{ua:'2.9 л V6 твін-турбо',en:'2.9 L twin-turbo V6'},p:110000,hp:353,acc:5.1,top:272},
+         {n:'Panamera 4S E‑Hybrid',d:{ua:'Плагін-гібрид',en:'Plug-in hybrid'},p:134000,hp:544,acc:3.7,top:290},
+         {n:'Panamera Turbo E‑Hybrid',d:{ua:'4.0 л V8 + електромотор',en:'4.0 L V8 + e-motor'},p:192000,hp:680,acc:3.2,top:315},
+         {n:'Panamera Turbo S E‑Hybrid',d:{ua:'4.0 л V8 + електромотор',en:'4.0 L V8 + e-motor'},p:223000,hp:782,acc:2.9,top:325}]},
+ {id:'gt4',name:'718 Cayman GT4 RS',tags:['sport'],year:'982 · 2022–',sub:{ua:'Атмосферний 4.0 л за спиною пілота. Створений для треку.',en:'A naturally aspirated 4.0 L behind the driver. Built for the track.'},
+  trims:[{n:'718 Cayman GT4 RS',d:{ua:'4.0 л атмосферний, 9000 об/хв',en:'4.0 L naturally aspirated, 9,000 rpm'},p:165000,hp:500,acc:3.4,top:315}]}
+];
+const COLORS=[{n:'Arctic Grey',c:'#9ea4a8',p:0},{n:'Black',c:'#15171a',p:0},{n:'Carrara White Metallic',c:'#eef0f1',p:1400},{n:'Gentian Blue Metallic',c:'#1c3a6b',p:1400},{n:'Guards Red',c:'#c0161f',p:0},{n:'Shade Green Metallic',c:'#3d4a3c',p:3400}];
+const OPTS=[
+ {n:{ua:'Пакет Sport Chrono',en:'Sport Chrono Package'},s:{ua:'Режим Sport Response, launch control',en:'Sport Response mode, launch control'},p:2800},
+ {n:{ua:'Керамічні гальма PCCB',en:'PCCB ceramic brakes'},s:{ua:'Менша непідресорена маса',en:'Lower unsprung mass'},p:9300},
+ {n:{ua:'Аудіосистема Burmester®',en:'Burmester® sound system'},s:'3D High‑End Surround Sound',p:4600},
+ {n:{ua:'Матричні LED‑фари',en:'Matrix LED headlights'},s:{ua:'Із системою PDLS Plus',en:'With PDLS Plus'},p:2300},
+ {n:{ua:'Панорамний дах',en:'Panoramic roof'},s:{ua:'Зі змінною прозорістю',en:'With variable light control'},p:2900},
+ {n:{ua:'Адаптивні спортивні сидіння',en:'Adaptive sports seats'},s:{ua:'18 регулювань, пам’ять',en:'18-way, with memory'},p:3600}];
+const SVCS=[
+ {n:{ua:'Подовжена гарантія',en:'Extended warranty'},s:{ua:'+3 роки',en:'+3 years'},p:3900},
+ {n:{ua:'Сервісний пакет на 4 роки',en:'4-year service plan'},s:{ua:'Планове ТО включено',en:'Scheduled maintenance included'},p:2600},
+ {n:{ua:'КАСКО та страхування',en:'Insurance'},s:{ua:'Перший рік',en:'First year'},p:2100},
+ {n:{ua:'Доставка до дверей',en:'Home delivery'},s:{ua:'У закритому автовозі',en:'In an enclosed transporter'},p:900},
+ {n:{ua:'Трек‑день з інструктором',en:'Track day with instructor'},s:{ua:'Навчання на гоночній трасі',en:'Coaching on a race circuit'},p:1500}];
+const SERVICE=[
+ {n:{ua:'Планове ТО',en:'Scheduled maintenance'},d:{ua:'Регламентне обслуговування за сервісною книжкою: оливи, фільтри, перевірка систем.',en:'Routine maintenance per the service schedule: oils, filters, system checks.'},i:'<path d="M14 7a4 4 0 1 0-5 5l-6 6 2 2 6-6a4 4 0 0 0 3-7z"/>'},
+ {n:{ua:'Шини та диски',en:'Tyres & wheels'},d:{ua:'Сезонна заміна, зберігання комплектів, шини з маркуванням N0/N1 для Porsche.',en:'Seasonal changeover, storage, N0/N1-rated tyres for Porsche.'},i:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>'},
+ {n:{ua:'Діагностика',en:'Diagnostics'},d:{ua:'Комп’ютерна діагностика всіх систем і перевірка перед виїздом на трек.',en:'Full electronic diagnostics and pre-track-day checks.'},i:'<path d="M3 12h4l3-7 4 14 3-7h4"/>'},
+ {n:{ua:'Детейлінг',en:'Detailing'},d:{ua:'Полірування, керамічне покриття, захисна плівка та догляд за салоном.',en:'Polishing, ceramic coating, paint protection film and interior care.'},i:'<path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/>'},
+ {n:{ua:'Кузовний ремонт',en:'Body repair'},d:{ua:'Відновлення геометрії та фарбування з підбором заводського кольору.',en:'Structural repair and paint matched to the factory colour.'},i:'<path d="M3 15l2-6h14l2 6v3H3z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'},
+ {n:{ua:'Зарядка для дому',en:'Home charging'},d:{ua:'Підбір і встановлення домашньої зарядної станції для електромобіля.',en:'Selection and installation of a home EV charger.'},i:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'}];
+const HISTORY=[
+ ['1931',{ua:'Заснування компанії',en:'Company founded'},{ua:'Фердинанд Порше відкриває в Штутгарті конструкторське бюро.',en:'Ferdinand Porsche opens an engineering office in Stuttgart.'}],
+ ['1948','Porsche 356',{ua:'Перший серійний автомобіль під маркою Porsche.',en:'The first production car to bear the Porsche name.'}],
+ ['1963',{ua:'Народження 911',en:'The 911 is born'},{ua:'На автосалоні у Франкфурті показують модель 901, згодом перейменовану на 911.',en:'The 901 debuts at the Frankfurt Motor Show and is soon renamed 911.'}],
+ ['1970',{ua:'Перша перемога в Ле-Мані',en:'First Le Mans win'},{ua:'Porsche 917 вперше приносить марці абсолютну перемогу в «24 годинах Ле-Мана».',en:'The 917 gives Porsche its first overall victory at the 24 Hours of Le Mans.'}],
+ ['2002','Cayenne',{ua:'Перший позашляховик Porsche відкриває для марки новий сегмент.',en:'Porsche’s first SUV opens up a new segment for the brand.'}],
+ ['2019','Taycan',{ua:'Перший серійний електромобіль Porsche з архітектурою 800 В.',en:'Porsche’s first production EV, with 800 V architecture.'}],
+ ['2024','Macan Electric',{ua:'Друге покоління Macan стає повністю електричним.',en:'The second-generation Macan goes fully electric.'}]];
+const LABEL={m911:'911 Carrera',taycan:'Taycan Turbo GT',macan:'Macan Electric',cayenne:'Cayenne Electric',panamera:'Panamera',gt4:'718 Cayman GT4 RS',
+ x911:{ua:'Сервіс — 911 Carrera S',en:'Service — 911 Carrera S'},xcay:{ua:'Тест-драйв — Cayenne Electric',en:'Test drive — Cayenne Electric'},
+ xmac:{ua:'Купівля — Macan',en:'Buy — Macan'},xpan:{ua:'Про Porsche — Panamera',en:'About — Panamera'}};
+const credit=k=>{const m=META[k];return m&&m.file?`${t('photo')}: ${m.author}, ${m.license} · Wikimedia Commons`:''};
+
+/* SMOOTH SCROLL (wheel inertia) */
+const SS=new Map();
+function scrollParent(el){
+  while(el&&el.nodeType===1&&el!==document.body&&el!==document.documentElement){
+    const oy=getComputedStyle(el).overflowY;
+    if((oy==='auto'||oy==='scroll')&&el.scrollHeight>el.clientHeight+1)return el;
+    el=el.parentElement;
+  }
+  return null;
+}
+function ssState(el){let s=SS.get(el);if(!s||!s.run){s={cur:el.scrollTop,target:el.scrollTop,run:false};SS.set(el,s)}return s}
+function tick(el,s){
+  s.cur+=(s.target-s.cur)*0.11;
+  if(Math.abs(s.target-s.cur)<0.4){s.cur=s.target;s.run=false}
+  el.scrollTop=s.cur;
+  if(s.run)requestAnimationFrame(()=>tick(el,s));
+}
+addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  if(e.target.closest&&e.target.closest('select'))return;
+  let el=scrollParent(e.target);
+  if(!el){if(document.body.classList.contains('lock'))return;el=document.scrollingElement}
+  const max=el.scrollHeight-el.clientHeight;
+  const s=ssState(el);
+  const d=e.deltaMode===1?e.deltaY*40:e.deltaMode===2?e.deltaY*el.clientHeight:e.deltaY;
+  const nt=Math.max(0,Math.min(max,s.target+d));
+  if(nt===s.target&&!s.run)return;
+  e.preventDefault();
+  s.target=nt;
+  if(!s.run){s.run=true;requestAnimationFrame(()=>tick(el,s))}
+},{passive:false});
+function smoothTo(el,y){const s=ssState(el);s.target=Math.max(0,Math.min(el.scrollHeight-el.clientHeight,y));if(!s.run){s.run=true;requestAnimationFrame(()=>tick(el,s))}}
+function resetScroll(){SS.forEach(s=>{s.run=false});SS.clear();window.scrollTo(0,0)}
+
+/* ROUTER */
+const PAGES=['home','models','buy','service','drive','about'];
+let curPage=null,routing=false;
+function setBgs(){
+  document.querySelectorAll('[data-bg]').forEach(e=>e.style.backgroundImage=`url(${IMG[e.dataset.bg]})`);
+  $('homeCar').style.backgroundImage=`url(${IMG.home})`;
+  $('bandBg').style.backgroundImage=`url(${IMG.taycan})`;
+}
+function show(p,opts={}){
+  if(!PAGES.includes(p))p='home';
+  preselect(p,opts.model);
+  if(p===curPage){if(p==='models'&&opts.model!=null)go(opts.model);return}
+  const first=curPage===null;
+  const swap=()=>{
+    document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
+    document.querySelectorAll('nav.top a').forEach(a=>a.classList.toggle('on',a.dataset.go===p));
+    document.body.classList.toggle('lock',p==='models');
+    document.body.classList.remove('menu');
+    resetScroll();curPage=p;$('hdr').classList.remove('solid');
+    onEnter(p,opts);reveal();
+  };
+  if(first){swap();return}
+  if(routing)return;routing=true;
+  $('wipe').classList.add('run');
+  [...$('wipe').children].forEach((b,k)=>b.animate([{transform:'skewX(-24deg) translateX(-200vw)'},{transform:'skewX(-24deg) translateX(-20vw)',offset:.5},{transform:'skewX(-24deg) translateX(200vw)'}],{duration:1300,delay:k*80,easing:'cubic-bezier(.77,0,.18,1)'}));
+  setTimeout(swap,600);
+  setTimeout(()=>{routing=false;$('wipe').classList.remove('run')},1550);
+}
+function route(){const h=location.hash.replace('#/','')||'home';const [p,q]=h.split('?');const m=q&&q.startsWith('m=')?+q.slice(2):null;show(p,{model:m})}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-go]');if(!a)return;
+  e.preventDefault();const p=a.dataset.go,m=a.dataset.model!=null?+a.dataset.model:null;
+  const target='#/'+p+(m!=null?'?m='+m:'');
+  if(location.hash===target)show(p,{model:m});else location.hash=target;
+});
+$('burger').onclick=()=>document.body.classList.toggle('menu');
+
+/* reveal + parallax (rAF-throttled) */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('shown');io.unobserve(en.target);if(en.target.dataset.count!==undefined)countUp(en.target)}}),{threshold:.15});
+function reveal(){document.querySelectorAll('.page.on .rv').forEach((el,k)=>{el.classList.remove('shown');el.style.transitionDelay=(Math.min(k,6)*0.08)+'s';io.observe(el)});document.querySelectorAll('.page.on [data-count]').forEach(el=>io.observe(el))}
+function observeNew(){document.querySelectorAll('.page.on .rv:not(.shown)').forEach(el=>io.observe(el))}
+function countUp(el){const to=parseFloat(el.dataset.count),d=+el.dataset.dec||0,t0=performance.now();
+  const st=tt=>{const k=Math.min(1,(tt-t0)/1600),e=1-Math.pow(1-k,4);el.textContent=d?dec1(to*e):fmtN(to*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+let pxQ=false;
+addEventListener('scroll',()=>{if(pxQ)return;pxQ=true;requestAnimationFrame(()=>{pxQ=false;
+  const y=scrollY;$('hdr').classList.toggle('solid',y>40&&curPage!=='models');
+  const h=document.querySelector('.page.on .ihero .photo-bg');if(h&&y<innerHeight)h.style.transform=`translate3d(0,${y*0.3}px,0) scale(1.05)`;
+  if(curPage==='home'&&y<innerHeight)$('homeCar').style.transform=`translate3d(0,${y*0.18}px,0)`;
+  const band=document.querySelector('#p-home.on .band');if(band){const r=band.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)$('bandBg').style.transform=`translate3d(0,${r.top*-0.15}px,0)`}
+})},{passive:true});
+
+function onEnter(p,opts){
+  if(p==='home'){
+    document.querySelectorAll('#homeTitle .ln>span').forEach((s,k)=>s.animate([{transform:'translateY(110%)'},{transform:'none'}],{duration:1200,delay:200+k*140,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'}));
+    $('homeCar').animate([{transform:'translateX(38%) scale(1.12)',opacity:0},{transform:'translateX(5%) scale(1.02)',opacity:1,offset:.6},{transform:'none',opacity:1}],{duration:2200,delay:150,easing:'cubic-bezier(.2,.8,.2,1)'});
+  }
+  if(p==='models'){
+    if(opts.model!=null)go(opts.model,!cfgStarted);else if(!cfgStarted)go(0,true);else cameraMove(MODELS[state.i],true);
+    cfgStarted=true;
+  }
+  if(p!=='home'&&p!=='models'){
+    const bg=document.querySelector('#p-'+p+' .ihero .photo-bg');
+    bg.animate([{transform:'scale(1.25) translateX(4%)',opacity:.4},{transform:'scale(1.05)',opacity:1}],{duration:1800,easing:'cubic-bezier(.2,.8,.2,1)'});
+  }
+  if(p==='buy')calcBuy();
+}
+
+/* HOME + FOOTER */
+function buildHome(){
+  $('homeModels').innerHTML=MODELS.map((m,i)=>`<a class="mcard rv${curPage==='home'?' shown':''}" href="#/models?m=${i}" data-go="models" data-model="${i}"><div class="im" style="background-image:url(${IMG[m.id]})"></div><div class="idx">${String(i+1).padStart(2,'0')}</div><div class="tx"><div><div class="n">${m.name}</div><div class="s">${t('card.sub',{p:fmt(m.trims[0].p),hp:fmtN(Math.max(...m.trims.map(x=>x.hp)))})}</div></div><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>`).join('');
+}
+function buildFooter(){
+  const f=`<footer><div class="wrap"><div class="cols">
+   <div><a class="brand" href="#/home" data-go="home">PORSCHE</a><p style="max-width:320px;line-height:1.6;opacity:.7">${t('ft.about')}</p></div>
+   <div><h4>${t('ft.models')}</h4>${MODELS.slice(0,4).map((m,i)=>`<a href="#/models?m=${i}" data-go="models" data-model="${i}">${m.name}</a>`).join('')}</div>
+   <div><h4>${t('ft.owners')}</h4><a href="#/buy" data-go="buy">${t('nav.buy')}</a><a href="#/service" data-go="service">${t('nav.service')}</a><a href="#/drive" data-go="drive">${t('nav.drive')}</a></div>
+   <div><h4>${t('ft.company')}</h4><a href="#/about" data-go="about">${t('nav.about')}</a><a href="#/about" data-go="about">${t('ft.credits')}</a></div>
+  </div><div class="disc">${t('ft.disc')}</div></div></footer>`;
+  document.querySelectorAll('.foot-slot').forEach(s=>s.innerHTML=f);
+}
+
+/* CONFIGURATOR */
+const state={i:0,trim:0,color:0,opts:new Set(),svcs:new Set(),filter:'all',busy:false};
+let current=null,cfgStarted=false;
+const stage=$('stage');
+function makeShot(m){const d=document.createElement('div');d.className='shot';d.innerHTML=`<div class="bgl" style="background-image:url(${IMGB[m.id]})"></div><div class="car" style="background-image:url(${IMG[m.id]});--ar:${META[m.id].ar}"></div>`;return d}
+function buildRail(){
+  const r=$('rail');r.innerHTML='';
+  MODELS.forEach((m,i)=>{if(state.filter!=='all'&&!m.tags.includes(state.filter))return;
+    const b=document.createElement('button');b.className=i===state.i?'on':'';
+    b.innerHTML=`<span class="th" style="background-image:url(${IMG[m.id]})"></span><span class="ln"></span><span class="nm">${m.name}</span>`;
+    b.onclick=()=>go(i);r.appendChild(b)});
+}
+function setTitle(s){const el=$('title');el.innerHTML='';
+  [...s].forEach((c,k)=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=c===' '?' ':c;el.appendChild(sp);
+    sp.animate([{transform:'translateY(110%)',opacity:0},{transform:'none',opacity:1}],{duration:900,delay:300+k*28,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'})})}
+function countTo(el,to,suf){const from=parseFloat(el.dataset.v||0);el.dataset.v=to;const t0=performance.now();
+  const st=tt=>{const k=Math.min(1,(tt-t0)/900),e=1-Math.pow(1-k,3);el.textContent=fmtN(from+(to-from)*e)+' '+suf;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+function renderSpecs(){const x=MODELS[state.i].trims[state.trim];countTo($('sPow'),x.hp,t('u.hp'));$('sAcc').textContent=dec1(x.acc)+' '+t('u.s');countTo($('sTop'),x.top,t('u.kmh'))}
+function list(el,arr,set){el.innerHTML='';arr.forEach((o,k)=>{const b=document.createElement('button');b.className='opt'+(set.has(k)?' on':'');
+  b.innerHTML=`<span class="bx"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="ot">${L(o.n)}<small>${L(o.s)}</small></span><span class="pr">+ ${fmt(o.p)}</span>`;
+  b.onclick=()=>{set.has(k)?set.delete(k):set.add(k);b.classList.toggle('on');total()};el.appendChild(b)})}
+function calc(){const m=MODELS[state.i];let s=m.trims[state.trim].p+COLORS[state.color].p;state.opts.forEach(k=>s+=OPTS[k].p);state.svcs.forEach(k=>s+=SVCS[k].p);return s}
+function total(){const el=$('total'),to=calc(),from=parseFloat(el.dataset.v||to);el.dataset.v=to;const t0=performance.now();
+  const st=tt=>{const k=Math.min(1,(tt-t0)/600);el.textContent=fmt(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+function renderPanel(){
+  const m=MODELS[state.i];$('pTitle').textContent=m.name;
+  const tr=$('trims');tr.innerHTML='';
+  m.trims.forEach((x,k)=>{const b=document.createElement('button');b.className='trim'+(k===state.trim?' on':'');
+    b.innerHTML=`<span class="tn">${x.n}</span><span class="tp">${fmt(x.p)}</span><span class="td">${L(x.d)} · ${fmtN(x.hp)} ${t('u.hp')}</span>`;
+    b.onclick=()=>{if(state.trim===k)return;state.trim=k;renderPanel();renderSpecs();pushIn()};tr.appendChild(b)});
+  const cs=$('colors');cs.innerHTML='';
+  COLORS.forEach((c,k)=>{const b=document.createElement('button');b.className='sw'+(k===state.color?' on':'');b.style.background=c.c;b.title=c.n;b.onclick=()=>{state.color=k;renderPanel()};cs.appendChild(b)});
+  const c=COLORS[state.color];$('cname').textContent=c.n+' · '+(c.p?fmt(c.p):t('cfg.free'));
+  list($('opts'),OPTS,state.opts);list($('svcs'),SVCS,state.svcs);total();
+}
+function renderText(anim=true){
+  const m=MODELS[state.i];
+  $('from').textContent=m.year+' · '+t('cfg.from')+' '+fmt(m.trims[0].p);
+  if(anim)setTitle(m.name);
+  $('sub').textContent=L(m.sub);
+  $('num').textContent=String(state.i+1).padStart(2,'0');$('of').textContent='/ '+String(MODELS.length).padStart(2,'0');
+  $('cfgCredit').textContent=credit(m.id);
+  if(anim)$('sub').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:700,delay:650,fill:'both'});
+}
+/* "Camera": old shot drops away (camera rises over the roof), new one arrives from above and settles into the side view */
+function cameraMove(m,first){
+  const next=makeShot(m);stage.appendChild(next);
+  const D=1700,E='cubic-bezier(.65,0,.2,1)';
+  if(!first&&current){const old=current;
+    old.animate([{transform:'none',opacity:1},{transform:'translateY(18%) rotateX(-38deg) scale(1.15)',opacity:0}],{duration:D*.7,easing:'cubic-bezier(.7,0,.84,0)',fill:'forwards'}).onfinish=()=>old.remove();
+  }else if(current){const old=current;setTimeout(()=>old.remove(),400)}
+  next.animate([
+    {transform:'translateY(-42%) rotateX(68deg) scale(1.7)',opacity:0,offset:0},
+    {transform:'translateY(-22%) rotateX(48deg) scale(1.45)',opacity:1,offset:.35},
+    {transform:'translateY(-4%) rotateX(12deg) scale(1.12)',opacity:1,offset:.75},
+    {transform:'none',opacity:1,offset:1}],{duration:first?2200:D,easing:E,fill:'forwards'});
+  $('flash').animate([{opacity:0},{opacity:.9},{opacity:0}],{duration:D*.8,easing:'ease-in-out'});
+  const k=state.i%2?1:-1;
+  $('slabA').animate([{transform:'skewX(-24deg)'},{transform:`skewX(-24deg) translateX(${k*40}vw)`,offset:.45},{transform:'skewX(-24deg)'}],{duration:D,easing:E});
+  $('slabB').animate([{transform:'skewX(-24deg)'},{transform:`skewX(-24deg) translateX(${-k*60}vw)`,offset:.5},{transform:'skewX(-24deg)'}],{duration:D,easing:E});
+  current=next;return D;
+}
+function pushIn(){if(current)current.animate([{transform:'none'},{transform:'scale(1.06) translateX(-1.5%)'},{transform:'none'}],{duration:1100,easing:'cubic-bezier(.45,0,.2,1)'})}
+function go(i,first){
+  if(state.busy)return;if(!first&&i===state.i&&current)return;
+  state.busy=true;state.i=i;state.trim=0;
+  const d=cameraMove(MODELS[i],first);
+  renderText();renderSpecs();renderPanel();buildRail();
+  $('pBody').scrollTop=0;SS.delete($('pBody'));
+  for(const [id,p] of [['toBuy','buy'],['toDrive','drive']]){$(id).href='#/'+p+'?m='+i;$(id).dataset.go=p;$(id).dataset.model=i}
+  setTimeout(()=>state.busy=false,first?400:d*.75);
+}
+function visible(){return MODELS.map((m,i)=>i).filter(i=>state.filter==='all'||MODELS[i].tags.includes(state.filter))}
+function step(dir){const v=visible();let p=v.indexOf(state.i);if(p<0)p=0;go(v[(p+dir+v.length)%v.length])}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+addEventListener('keydown',e=>{if(curPage!=='models'||e.target.closest('input,select'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+$('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;state.filter=b.dataset.f;[...$('filters').children].forEach(x=>x.classList.toggle('on',x===b));const v=visible();if(!v.includes(state.i))go(v[0]);else buildRail()};
+let pmQ=false;addEventListener('pointermove',e=>{if(curPage!=='models'||pmQ||matchMedia('(max-width:900px)').matches)return;pmQ=true;
+  requestAnimationFrame(()=>{pmQ=false;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;stage.style.transform=`translate3d(${x*-14}px,${y*-10}px,0) scale(1.02)`})});
+
+/* BUY */
+const ALLTRIMS=[];MODELS.forEach((m,mi)=>m.trims.forEach((x,ti)=>ALLTRIMS.push({mi,ti,label:x.n,p:x.p})));
+let buyMode='credit';
+function buildBuy(){const v=$('bModel').value||'0';$('bModel').innerHTML=ALLTRIMS.map((x,k)=>`<option value="${k}">${x.label} — ${fmt(x.p)}</option>`).join('');$('bModel').value=v}
+function calcBuy(){
+  const x=ALLTRIMS[+$('bModel').value||0],dp=+$('bDown').value/100,n=+$('bTerm').value,r=0.079/12;
+  const price=x.p,down=price*dp,fin=price-down;
+  const pay=buyMode==='lease'?(fin-price*(+$('bRes').value/100)/Math.pow(1+r,n))*r/(1-Math.pow(1+r,-n)):fin*r/(1-Math.pow(1+r,-n));
+  $('bDownV').textContent=$('bDown').value+'% · '+fmt(down);$('bTermV').textContent=n+' '+t('u.mo');$('bResV').textContent=$('bRes').value+'%';
+  $('bPrice').textContent=fmt(price);$('bDownE').textContent=fmt(down);$('bFin').textContent=fmt(fin);
+  $('bKind').textContent=t(buyMode==='lease'?'buy.kLease':'buy.kLoan');
+  const el=$('bPay'),from=parseFloat(el.dataset.v||0);el.dataset.v=pay;const t0=performance.now();
+  const st=tt=>{const k=Math.min(1,(tt-t0)/500);el.textContent=fmtN(from+(pay-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st);
+}
+['bModel','bDown','bTerm','bRes'].forEach(id=>$(id).addEventListener('input',calcBuy));
+$('buyTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;buyMode=b.dataset.tab;
+  [...$('buyTabs').children].forEach(x=>x.classList.toggle('on',x===b));
+  const tr=buyMode==='trade';$('buyCalc').style.display=tr?'none':'';$('buyTrade').style.display=tr?'':'none';$('buyCard').style.display=tr?'none':'';
+  $('bResWrap').style.display=buyMode==='lease'?'':'none';calcBuy()};
+$('bSend').onclick=()=>toast(t('buy.toast',{t:ALLTRIMS[+$('bModel').value].label,p:$('bPay').textContent}));
+$('tSend').onclick=()=>{const c=$('tCar').value.trim();if(!c)return toast(t('buy.tErr'));toast(t('buy.tToast',{c,y:$('tYear').value?t('buy.yr',{y:$('tYear').value}):''}))};
+
+/* SERVICE */
+function buildService(){
+  $('svcGrid').innerHTML=SERVICE.map((s,k)=>`<div class="svc rv${curPage==='service'?' shown':''}"><svg viewBox="0 0 24 24">${s.i}</svg><h4>${L(s.n)}</h4><p>${L(s.d)}</p><button class="pick" data-svc="${k}">${t('svc.pick')}</button></div>`).join('');
+  const a=$('sModel').selectedIndex,b=$('sType').selectedIndex;
+  $('sModel').innerHTML=MODELS.map(m=>`<option>${m.name}</option>`).join('')+`<option>${t('svc.other')}</option>`;
+  $('sType').innerHTML=SERVICE.map(s=>`<option>${L(s.n)}</option>`).join('');
+  if(a>0)$('sModel').selectedIndex=a;if(b>0)$('sType').selectedIndex=b;
+}
+$('svcGrid').onclick=e=>{const b=e.target.closest('[data-svc]');if(!b)return;$('sType').selectedIndex=+b.dataset.svc;
+  const f=$('svcForm');smoothTo(document.scrollingElement,scrollY+f.getBoundingClientRect().top-innerHeight/2+f.offsetHeight/2);
+  f.animate([{boxShadow:'0 0 0 0 rgba(29,35,42,.5)'},{boxShadow:'0 0 0 14px rgba(29,35,42,0)'}],{duration:900,delay:500})};
+(function(){const d=new Date();d.setDate(d.getDate()+1);$('sDate').min=d.toISOString().slice(0,10)})();
+$('sSend').onclick=()=>{if(!$('sName').value.trim()||!$('sPhone').value.trim()||!$('sDate').value)return toast(t('svc.err'));
+  toast(t('svc.toast',{s:$('sType').value,m:$('sModel').value,d:new Date($('sDate').value).toLocaleDateString(LOC())}))};
+
+/* TEST DRIVE */
+const dr={step:0,m:null,day:null,time:null};
+const DAYS=[];(function(){const d=new Date();for(let k=1;DAYS.length<8;k++){const x=new Date(d);x.setDate(d.getDate()+k);if(x.getDay()!==0)DAYS.push(x)}})();
+const TIMES=['10:00','11:30','13:00','14:30','16:00','17:30'];
+function buildDrive(){
+  $('dModels').innerHTML=MODELS.map((m,k)=>`<button class="pm${dr.m===k?' on':''}" data-k="${k}"><div class="im" style="background-image:url(${IMG[m.id]})"></div><span>${m.name}</span></button>`).join('');
+  $('dDays').innerHTML=DAYS.map((x,k)=>`<button class="chip${dr.day===k?' on':''}" data-k="${k}">${x.toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short'})}</button>`).join('');
+  $('dTimes').innerHTML=TIMES.map((x,k)=>`<button class="chip${dr.time===k?' on':''}" data-k="${k}">${x}</button>`).join('');
+  drStep(dr.step);
+}
+$('dModels').onclick=e=>{const b=e.target.closest('.pm');if(!b)return;dr.m=+b.dataset.k;[...$('dModels').children].forEach(x=>x.classList.toggle('on',x===b))};
+function chipGroup(id,key){$(id).onclick=e=>{const b=e.target.closest('.chip');if(!b)return;dr[key]=+b.dataset.k;[...$(id).children].forEach(x=>x.classList.toggle('on',x===b))}}
+chipGroup('dDays','day');chipGroup('dTimes','time');
+const dayLabel=()=>DAYS[dr.day].toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'});
+function drStep(s){dr.step=s;document.querySelectorAll('#p-drive .step').forEach(x=>x.classList.toggle('on',+x.dataset.s===s));
+  [...$('dSteps').children].forEach((x,k)=>x.classList.toggle('on',k<=s));
+  $('dBack').style.visibility=s?'visible':'hidden';$('dNext').textContent=t(s===2?'dr.book':'dr.next');
+  if(s===2&&dr.m!=null&&dr.day!=null&&dr.time!=null){$('dSum').innerHTML=`<div class="eyebrow">${t('dr.your')}</div><div class="h-m" style="margin:8px 0 12px">${MODELS[dr.m].name}</div>${dayLabel()}, ${TIMES[dr.time]}<br><span style="color:var(--ink-soft)">${t('dr.dur')}</span>`}}
+$('dBack').onclick=()=>drStep(Math.max(0,dr.step-1));
+$('dNext').onclick=()=>{
+  if(dr.step===0&&dr.m==null)return toast(t('dr.eM'));
+  if(dr.step===1&&(dr.day==null||dr.time==null))return toast(t('dr.eT'));
+  if(dr.step===2){if(!$('dName').value.trim()||!$('dPhone').value.trim())return toast(t('dr.eC'));
+    return toast(t('dr.toast',{m:MODELS[dr.m].name,d:dayLabel(),t:TIMES[dr.time],n:$('dName').value.trim()}))}
+  drStep(dr.step+1)};
+
+/* ABOUT */
+function buildAbout(){
+  $('tline').innerHTML=HISTORY.map(h=>`<div class="tl rv${curPage==='about'?' shown':''}"><div class="y">${h[0]}</div><div><h4>${L(h[1])}</h4><p>${L(h[2])}</p></div></div>`).join('');
+  $('credits').innerHTML=Object.entries(META).filter(([k,m])=>m.file).map(([k,m])=>`<li>${L(LABEL[k])||k}: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(m.file)}" target="_blank" rel="noopener">${m.file.replace(/_/g,' ')}</a> — ${m.author}, ${m.license}</li>`).join('')
+    +`<li>${t('homeL')}: ${t('owner')}</li>`;
+}
+
+function preselect(p,m){
+  if(m==null)return;
+  if(p==='buy'){const k=ALLTRIMS.findIndex(x=>x.mi===m&&x.ti===(state.i===m?state.trim:0));if(k>=0)$('bModel').value=k}
+  if(p==='drive'){dr.m=m;dr.step=0;buildDrive()}
+}
+
+/* LANGUAGE */
+function applyLang(){
+  document.documentElement.lang=lang==='ua'?'uk':'en';
+  [...$('lang').children].forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-th]').forEach(e=>e.innerHTML=t(e.dataset.th));
+  document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
+  document.querySelectorAll('[data-credit]').forEach(e=>e.textContent=credit(e.dataset.credit));
+  buildHome();buildFooter();buildBuy();buildService();buildDrive();buildAbout();
+  if(cfgStarted){renderText(false);renderSpecs();renderPanel()}
+  if(curPage==='buy')calcBuy();
+  observeNew();
+}
+$('lang').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.lang===lang)return;lang=b.dataset.lang;try{localStorage.setItem('pc-lang',lang)}catch(err){}applyLang()};
+
+setBgs();applyLang();route();
+</script>
+</body>
+</html>
