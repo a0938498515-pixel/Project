@@ -5,7 +5,8 @@ SRC=os.path.dirname(os.path.abspath(__file__))+'/'
 OUT=os.path.dirname(SRC.rstrip('/'))+'/'
 meta=json.load(open(SRC+'photos/meta.json'))
 def b64(im,q):
-    b=io.BytesIO(); im.save(b,'JPEG',quality=q,optimize=True,progressive=True); return 'data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode()
+    # WebP: ~30% smaller than JPEG at the same visual quality (supported by all current browsers)
+    b=io.BytesIO(); im.save(b,'WEBP',quality=q,method=6); return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
 blur={}
 for k in meta:
     im=Image.open(SRC+f'photos/{k}.jpg').convert('RGB'); im.thumbnail((320,320)); blur[k]=b64(im.filter(ImageFilter.GaussianBlur(4)),70)

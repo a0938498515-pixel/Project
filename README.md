@@ -1,8 +1,27 @@
 # Porsche Concept
 
-Концепт-сайт у стилі Porsche: 6 моделей, конфігуратор з анімацією «камери», кредитний калькулятор, запис на сервіс і тест-драйв. Інтерфейс українською та англійською (перемикач UA / EN).
+Концепт-сайт у стилі Porsche: 6 моделей, конфігуратор з анімацією «камери», порівняння моделей, «Мій гараж», кредитний калькулятор з trade‑in, запис на сервіс і тест-драйв. Інтерфейс українською та англійською (перемикач UA / EN).
 
-A Porsche-style concept website: 6 models, a configurator with a "camera" transition, loan calculator, service and test-drive booking. Ukrainian and English UI (UA / EN switch).
+A Porsche-style concept website: 6 models, a configurator with a "camera" transition, model comparison, "My garage", loan calculator with trade-in, service and test-drive booking. Ukrainian and English UI (UA / EN switch).
+
+## Що нового у v2 / What's new in v2
+
+- **Порівняння моделей** — до 3 моделей і комплектацій поруч, смуги-індикатори та ★ для найкращого значення.
+- **Мій гараж** — збереження конфігурацій (у браузері), повторне відкриття однією кнопкою.
+- **Посилання на конфігурацію** — `#/models?c=…` відкриває саме ту комплектацію, колір і опції.
+- **Підсумок конфігурації** — лист із ціною, опціями та платежем; друк або збереження в PDF.
+- **Колір кузова** тепер змінює акцентну смугу на сцені.
+- **Кредит** враховує опції з конфігуратора; діаграма «внесок / тіло / переплата».
+- **Trade‑in** — орієнтовна оцінка за віком і пробігом, зарахування в перший внесок.
+- **Форми** — підказки біля полів, екрани підтвердження, файл `.ics` для календаря (тест-драйв).
+- **Про Porsche** — ключові цифри й більше віх історії.
+- Свайп між моделями на телефоні, кращий контраст на мобільних, кнопка «нагору», індикатор прокрутки, заставка.
+- Доступність: фокус для клавіатури, `aria`-підписи, посилання «Перейти до змісту», Esc закриває вікна.
+- Фото у форматі WebP: файли на ~25% легші (3,9 → 2,9 МБ і 1,6 → 1,3 МБ).
+
+## Збірка / Build
+
+`python3 src/build.py` — збирає `index.html` і `porsche-light.html` з `src/template.html` та фото з `src/photos/` (потрібен Pillow).
 
 > Неофіційний навчальний проєкт, не пов’язаний з Porsche AG. Ціни та характеристики орієнтовні.
 > Unofficial learning project, not affiliated with Porsche AG. Prices and specs are approximate.
@@ -14,8 +33,8 @@ Download `porsche-light.html` (or `index.html`) and open it in a browser.
 
 | Файл / File | Опис / Description |
 |---|---|
-| `index.html` | Повна версія, фото кращої якості (~3.9 MB) / Full version, higher-quality photos |
-| `porsche-light.html` | Полегшена версія (~1.6 MB) / Lighter version |
+| `index.html` | Повна версія, фото кращої якості (~2.9 MB) / Full version, higher-quality photos |
+| `porsche-light.html` | Полегшена версія (~1.3 MB) / Lighter version |
 
 Обидва файли самодостатні: HTML, CSS, JavaScript і фото (base64) всередині одного файлу. Потрібен інтернет лише для шрифту Jost (Google Fonts).
 Both files are self-contained: HTML, CSS, JavaScript and photos (base64) in a single file. Internet is only needed for the Jost font (Google Fonts).
