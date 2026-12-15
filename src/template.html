@@ -158,7 +158,23 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .grid-models{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .mcard{position:relative;aspect-ratio:4/3;overflow:hidden;background:#aab3ba;text-align:left;color:#fff;isolation:isolate;border-radius:var(--r-l);text-decoration:none}
 .mcard .im{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1.4s var(--out)}
-.mcard::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,25,30,.72),rgba(20,25,30,0) 55%);z-index:1}
+.mcard::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,25,30,.78),rgba(20,25,30,0) 40%);z-index:1}
+/* studio cut-outs (transparent car + shadow, 2:1 canvas) */
+:root{--studio:radial-gradient(ellipse 70% 60% at 50% 46%,#fbfcfc 0%,#e6e9ec 62%,#d3d8dc 100%);--studio-c:#e9ecef}
+html[data-theme=dark]{--studio:radial-gradient(ellipse 70% 60% at 50% 46%,#353c43 0%,#242a30 62%,#1a1f24 100%);--studio-c:#262c32}
+.mcard{background:var(--studio)}
+.mcard .im{background-size:112% auto;background-repeat:no-repeat;background-position:center 38%}
+.rail .th{background-color:var(--studio-c);background-size:118% auto;background-repeat:no-repeat}
+.pm .im,.cslot .im,.gitem .im,.qz-alt .im{background-color:var(--studio-c);background-size:108% auto;background-repeat:no-repeat;background-position:center 45%}
+.cmd-it .th{background-color:var(--studio-c);background-size:120% auto;background-repeat:no-repeat}
+.qz-res .ph{background-color:transparent;background-image:var(--studio)}
+.qz-res .pct{z-index:1}
+.qz-res .ph::after{content:"";position:absolute;inset:0;background:var(--car) center 45%/112% auto no-repeat}
+.sheet .ph{background-color:var(--studio-c);background-size:contain;background-repeat:no-repeat;background-position:center 60%}
+.ihero{background:var(--studio)}
+.ihero .photo-bg{background-size:min(64vw,1120px) auto;background-repeat:no-repeat;background-position:right 2% center}
+.band{background:radial-gradient(ellipse 60% 70% at 66% 52%,#4a545d 0%,#2a3138 60%,#1b2025 100%)}
+.band .photo-bg{inset:0;background-size:min(62vw,1100px) auto;background-repeat:no-repeat;background-position:right 2% center}
 .mcard .tx{position:absolute;left:22px;right:22px;bottom:20px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end}
 .mcard .n{font-weight:300;font-size:26px}
 .mcard .s{font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.85;margin-top:4px}
@@ -202,12 +218,11 @@ footer .disc{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,
 .stage{position:absolute;inset:0;perspective:1400px;perspective-origin:50% 0%;overflow:hidden;background:linear-gradient(135deg,var(--bg2),var(--bg))}
 .shot{position:absolute;inset:0;transform-origin:50% 100%;will-change:transform,opacity}
 /* soft backdrop: a small pre-blurred copy of the photo (no heavy CSS blur) */
-.shot .bgl{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:.55}
+.shot .bgl{display:none}  /* studio photos float on the stage, no blurred backdrop needed */
 /* the sharp photo is sized to its own aspect ratio, so the soft fade follows the photo edges (no straight lines) */
 .shot .car{position:absolute;left:44%;top:calc(50% + 36px);transform:translate(-50%,-50%);aspect-ratio:var(--ar);
-  width:min(96vw,calc((100vh - 80px) * var(--ar)));background-size:cover;background-position:center;
-  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,rgba(0,0,0,.55) 78%,transparent 100%);
-  mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,rgba(0,0,0,.55) 78%,transparent 100%)}
+  width:min(62vw,calc((100vh - 230px) * var(--ar)));background-position:center;
+  background-size:contain;background-repeat:no-repeat}
 #p-models .tint{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(90deg,rgba(var(--bg-rgb),.75) 0%,rgba(var(--bg-rgb),.35) 24%,rgba(var(--bg-rgb),0) 42%),
    linear-gradient(0deg,rgba(10,13,16,.55) 0%,rgba(10,13,16,0) 30%),
@@ -219,7 +234,7 @@ footer .disc{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,
 .rail{position:absolute;left:var(--gut);top:112px;z-index:5;display:flex;flex-direction:column;gap:9px}
 .rail button{display:flex;align-items:center;gap:12px;opacity:.55;transition:opacity .3s}
 .rail button:hover,.rail button.on{opacity:1}
-.rail .th{width:62px;height:34px;overflow:hidden;background:#aeb6bd;background-size:cover;background-position:center;box-shadow:0 4px 14px rgba(0,0,0,.1);border-radius:8px}
+.rail .th{width:62px;height:34px;overflow:hidden;background:#aeb6bd;box-shadow:0 4px 14px rgba(0,0,0,.1);border-radius:8px}
 .rail .ln{width:0;height:1px;background:var(--ink);transition:width .5s var(--ease)}
 .rail button.on .ln{width:28px}
 .rail .nm{font-size:11px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translateX(-6px);transition:.4s}
@@ -319,7 +334,7 @@ footer .disc{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,
 @keyframes stepin{from{opacity:0;transform:translateX(30px)}}
 .pick-models{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .pm{border:1px solid var(--line);background:rgba(var(--surf-rgb),.3);text-align:left;overflow:hidden;border-radius:var(--r-m);transition:.3s}
-.pm .im{aspect-ratio:16/10;background-size:cover;background-position:center;transition:transform 1s var(--out)}
+.pm .im{aspect-ratio:16/10;transition:transform 1s var(--out)}
 .pm span{display:block;padding:10px 12px;font-size:13px}
 .pm:hover .im{transform:scale(1.06)}
 .pm.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
@@ -372,7 +387,7 @@ footer .disc{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,
 .x:hover{background:var(--hi)}
 .x svg{width:14px;height:14px;stroke:var(--ink);stroke-width:1.6;fill:none}
 .gitem{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
-.gitem .im{aspect-ratio:16/10;border-radius:10px;background-size:cover;background-position:center}
+.gitem .im{aspect-ratio:16/10;border-radius:10px;}
 .gitem .nm{font-size:16px}
 .gitem .ds{font-size:12px;color:var(--ink-soft);margin:3px 0 8px;line-height:1.4}
 .gitem .row{display:flex;gap:14px;align-items:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
@@ -414,7 +429,7 @@ footer .disc{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,
 /* compare */
 .cmp-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
 .cslot{border-radius:var(--r-l);overflow:hidden;background:rgba(var(--surf-rgb),.3);border:1px solid var(--line)}
-.cslot .im{aspect-ratio:16/9;background-size:cover;background-position:center;background-color:#aab3ba;transition:background-image .4s}
+.cslot .im{aspect-ratio:16/9;background-color:var(--studio-c);transition:background-image .4s}
 .cslot .in{padding:16px}
 .cslot select{margin-bottom:8px}
 .cslot .pr{font-size:22px;font-weight:300}
@@ -478,7 +493,7 @@ footer .disc{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,
 .cmd-list{max-height:min(420px,56vh);overflow:auto;padding:8px}
 .cmd-g{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);padding:12px 12px 6px}
 .cmd-it{width:100%;display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:12px;text-align:left}
-.cmd-it .th{width:46px;height:30px;border-radius:7px;background-size:cover;background-position:center;flex:none;background-color:var(--line);display:grid;place-items:center}
+.cmd-it .th{width:46px;height:30px;border-radius:7px;flex:none;background-color:var(--line);display:grid;place-items:center}
 .cmd-it .th svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:1.5}
 .cmd-it .lb{flex:1;font-size:14px}
 .cmd-it .lb small{display:block;font-size:11px;color:var(--ink-soft);margin-top:2px}
@@ -528,7 +543,7 @@ footer .disc{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,
 .qz-alts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .qz-alt{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:var(--r-m);text-align:left;transition:background .3s}
 .qz-alt:hover{background:var(--hi)}
-.qz-alt .im{width:80px;aspect-ratio:16/10;border-radius:8px;background-size:cover;background-position:center;flex:none}
+.qz-alt .im{width:80px;aspect-ratio:16/10;border-radius:8px;flex:none}
 .qz-alt b{display:block;font-weight:400;font-size:14px}
 .qz-alt small{font-size:11px;color:var(--ink-soft)}
 .isw{border-radius:10px}
@@ -587,7 +602,8 @@ footer .disc{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,
   #p-models{position:relative;inset:auto;overflow:visible}
   body.lock{overflow:auto;height:auto}
   .stage-wrap{position:relative;height:88vh}
-  .shot .car{left:50%;top:50%;width:min(112vw,calc(62vh * var(--ar)))}
+  .shot .car{left:50%;top:54%;width:min(100vw,calc(40vh * var(--ar)))}
+  .stage-wrap{overflow:hidden}
   .rail{top:76px;flex-direction:row;gap:6px}
   .rail .nm,.rail .ln{display:none}
   .rail .th{width:44px;height:26px}
@@ -604,6 +620,8 @@ footer .disc{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,
   .panel .body{overflow:visible;-webkit-mask-image:none;mask-image:none}
   #p-models .credit-mini{right:16px;bottom:4px}
   .ihero{height:78vh}
+  .ihero .photo-bg{background-size:118% auto;background-position:center 26%}
+  .band .photo-bg{background-size:125% auto;background-position:center 30%}
   .ihero .tint{background:linear-gradient(0deg,rgba(var(--bg-rgb),1) 0%,rgba(var(--bg-rgb),.92) 40%,rgba(var(--bg-rgb),.35) 75%,rgba(var(--bg-rgb),.1) 100%)}
   .ihero .in{bottom:50px;right:var(--gut)}
   .sheet{grid-template-columns:1fr}
@@ -775,12 +793,12 @@ footer .disc{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,
 <!-- COMPARE -->
 <section class="page" id="p-compare">
   <div class="ihero">
-    <div class="photo-bg" data-bg="panamera" style="background-position:60% 55%"></div>
+    <div class="photo-bg" data-bg="gt4"></div>
     <div class="slabs"><i></i><i></i></div>
     <div class="tint"></div>
     <div class="in"><div class="eyebrow rv" data-t="cmp.e"></div><h1 class="h-xl rv" style="margin-top:10px" data-t="nav.compare"></h1><p class="lead rv" data-t="cmp.lead"></p></div>
     <div class="pnum"><div class="num-big"></div><div class="of"></div></div>
-    <div class="credit-mini" data-credit="panamera"></div>
+    <div class="credit-mini" data-credit="gt4"></div>
   </div>
   <div class="sec" style="padding-top:60px"><div class="wrap">
     <div class="cmp-pick rv" id="cmpPick"></div>
@@ -793,7 +811,7 @@ footer .disc{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,
 <!-- BUY -->
 <section class="page" id="p-buy">
   <div class="ihero">
-    <div class="photo-bg" data-bg="xmac" style="background-position:70% 50%"></div>
+    <div class="photo-bg" data-bg="xmac"></div>
     <div class="slabs"><i></i><i></i></div>
     <div class="tint"></div>
     <div class="in"><div class="eyebrow rv" data-t="buy.e"></div><h1 class="h-xl rv" style="margin-top:10px" data-t="nav.buy"></h1><p class="lead rv" data-t="buy.lead"></p></div>
@@ -844,7 +862,7 @@ footer .disc{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,
 <!-- SERVICE -->
 <section class="page" id="p-service">
   <div class="ihero">
-    <div class="photo-bg" data-bg="x911" style="background-position:70% 60%"></div>
+    <div class="photo-bg" data-bg="x911"></div>
     <div class="slabs"><i></i><i></i></div>
     <div class="tint"></div>
     <div class="in"><div class="eyebrow rv" data-t="svc.e"></div><h1 class="h-xl rv" style="margin-top:10px" data-t="nav.service"></h1><p class="lead rv" data-t="svc.lead"></p></div>
@@ -873,7 +891,7 @@ footer .disc{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,
 <!-- TEST DRIVE -->
 <section class="page" id="p-drive">
   <div class="ihero">
-    <div class="photo-bg" data-bg="xcay" style="background-position:65% 55%"></div>
+    <div class="photo-bg" data-bg="xcay"></div>
     <div class="slabs"><i></i><i></i></div>
     <div class="tint"></div>
     <div class="in"><div class="eyebrow rv" data-t="dr.e"></div><h1 class="h-xl rv" style="margin-top:10px" data-t="nav.drive"></h1><p class="lead rv" data-t="dr.lead"></p></div>
@@ -906,12 +924,12 @@ footer .disc{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,
 <!-- ABOUT -->
 <section class="page" id="p-about">
   <div class="ihero">
-    <div class="photo-bg" data-bg="xpan" style="background-position:70% 55%"></div>
+    <div class="photo-bg" data-bg="panamera"></div>
     <div class="slabs"><i></i><i></i></div>
     <div class="tint"></div>
     <div class="in"><div class="eyebrow rv" data-t="ab.e"></div><h1 class="h-xl rv" style="margin-top:10px" data-t="nav.about"></h1><p class="lead rv" data-t="ab.lead"></p></div>
     <div class="pnum"><div class="num-big"></div><div class="of"></div></div>
-    <div class="credit-mini" data-credit="xpan"></div>
+    <div class="credit-mini" data-credit="panamera"></div>
   </div>
   <div class="sec" style="padding-top:40px"><div class="wrap">
     <div class="facts" id="facts"></div>
@@ -1003,7 +1021,7 @@ ua:{
  'sp.pow':'Потужність','sp.acc':'0–100 км/год','sp.top':'Макс. швидкість','u.hp':'к.с.','u.kmh':'км/год','u.s':'с',
  'cfg.eyebrow':'Конфігуратор','cfg.trim':'Комплектація','cfg.paint':'Колір кузова','cfg.opts':'Опції','cfg.svcs':'Додаткові послуги',
  'cfg.total':'Разом, від','cfg.toBuy':'Розрахувати кредит','cfg.note':'Концепт-проєкт, не офіційний сайт. Ціни та характеристики орієнтовні.',
- 'cfg.from':'від','cfg.free':'без доплати','photo':'Фото',
+ 'cfg.from':'від','cfg.free':'без доплати','photo':'Фото','photo.mod':'фон видалено','photo.lic':'Змінені фото (фон видалено, додано тінь) поширюються за тією ж ліцензією, що й оригінали.',
  'buy.e':'Фінансування','buy.lead':'Розрахуйте щомісячний платіж за кредитом чи лізингом і дізнайтеся, скільки можна заощадити з trade‑in.',
  'buy.tLoan':'Кредит','buy.tLease':'Лізинг','buy.model':'Модель і комплектація','buy.down':'Перший внесок','buy.term':'Термін','buy.res':'Залишкова вартість',
  'buy.f1h':'Гнучкий термін','buy.f1p':'Від 12 до 72 місяців — оберіть комфортний платіж.','buy.f2h':'Без прихованих платежів','buy.f2p':'Усі умови фіксуються в договорі заздалегідь.',
@@ -1082,7 +1100,7 @@ en:{
  'sp.pow':'Power','sp.acc':'0–100 km/h','sp.top':'Top speed','u.hp':'PS','u.kmh':'km/h','u.s':'s',
  'cfg.eyebrow':'Configurator','cfg.trim':'Trim','cfg.paint':'Paint','cfg.opts':'Options','cfg.svcs':'Extra services',
  'cfg.total':'Total, from','cfg.toBuy':'Calculate loan','cfg.note':'Concept project, not an official website. Prices and specs are approximate.',
- 'cfg.from':'from','cfg.free':'no extra cost','photo':'Photo',
+ 'cfg.from':'from','cfg.free':'no extra cost','photo':'Photo','photo.mod':'background removed','photo.lic':'Modified photos (background removed, shadow added) are shared under the same licence as the originals.',
  'buy.e':'Financing','buy.lead':'Estimate your monthly loan or lease payment and see how much you can save with a trade-in.',
  'buy.tLoan':'Loan','buy.tLease':'Lease','buy.model':'Model and trim','buy.down':'Down payment','buy.term':'Term','buy.res':'Residual value',
  'buy.f1h':'Flexible term','buy.f1p':'From 12 to 72 months — choose a payment that suits you.','buy.f2h':'No hidden fees','buy.f2p':'All terms are fixed in the contract upfront.',
@@ -1177,8 +1195,8 @@ const HISTORY=[
  ['2024','Macan Electric',{ua:'Друге покоління Macan стає повністю електричним.',en:'The second-generation Macan goes fully electric.'}]];
 const LABEL={m911:'911 Carrera',taycan:'Taycan Turbo GT',macan:'Macan Electric',cayenne:'Cayenne Electric',panamera:'Panamera',gt4:'718 Cayman GT4 RS',
  x911:{ua:'Сервіс — 911 Carrera S',en:'Service — 911 Carrera S'},xcay:{ua:'Тест-драйв — Cayenne Electric',en:'Test drive — Cayenne Electric'},
- xmac:{ua:'Купівля — Macan',en:'Buy — Macan'},xpan:{ua:'Про Porsche — Panamera',en:'About — Panamera'}};
-const credit=k=>{const m=META[k];return m&&m.file?`${t('photo')}: ${m.author}, ${m.license} · Wikimedia Commons`:''};
+ xmac:{ua:'Купівля — Macan',en:'Buy — Macan'}};
+const credit=k=>{const m=META[k];return m&&m.file?`${t('photo')}: ${m.author}, ${m.license} · Wikimedia Commons${m.studio?' · '+t('photo.mod'):''}`:''};
 
 /* SMOOTH SCROLL (wheel inertia) */
 const SS=new Map();
@@ -1597,7 +1615,7 @@ function renderQuiz(){const n=QUIZ.length,box=$('quiz');
     box.innerHTML=head+`<div class="qz-b qz-step"><div class="qz-q">${t('q'+k)}</div><div class="qz-opts">${q.o.map(([o,ic])=>`<button class="qz-o${qz.a[qz.step]===o?' on':''}" data-o="${o}"><span class="ic"><svg viewBox="0 0 24 24">${QIC[ic]}</svg></span><span><b>${t('q'+k+o)}</b><small>${t('q'+k+o+'s')}</small></span></button>`).join('')}</div>
       <div class="qz-nav"><span>${qz.step?`<button data-qback>← ${t('q.back')}</button>`:''}</span><span>${k} / ${n}</span></div></div>`;
   }else{const res=qz.res,top=res[qz.pick],m=MODELS[top.i],x=m.trims[top.j];
-    box.innerHTML=head+`<div class="qz-b qz-step"><div class="qz-res"><div class="ph" style="background-image:url(${IMG[m.id]})"><span class="pct">${t('q.match',{p:top.pct})}</span></div>
+    box.innerHTML=head+`<div class="qz-b qz-step"><div class="qz-res"><div class="ph" style="--car:url(${IMG[m.id]})"><span class="pct">${t('q.match',{p:top.pct})}</span></div>
       <div><div class="eyebrow">${m.name}</div><h3>${x.n}</h3><div class="pr">${t('cfg.from')} ${fmt(x.p)} · ${fmtN(x.hp)} ${t('u.hp')}</div>
       <ul class="qz-why">${top.why.map(w=>`<li>${w}</li>`).join('')}</ul>
       <div class="acts"><a class="btn" href="#/models?c=${top.i}.${top.j}.${state.color}.0.0" data-close>${t('q.cfg')}</a><button class="btn light" data-qcmp>${t('q.cmp')}</button><button class="btn ghost" data-qagain>${t('q.again')}</button></div></div>
@@ -1738,7 +1756,7 @@ function buildAbout(){
   $('facts').innerHTML=[['1931','ab.f1'],['1963','ab.f2'],['19','ab.f3'],[lang==='ua'?'800 В':'800 V','ab.f4']].map(([v,k])=>`<div class="rv${curPage==='about'?' shown':''}"><div class="v">${v}</div><div class="k">${t(k)}</div></div>`).join('');
   $('tline').innerHTML=HISTORY.map(h=>`<div class="tl rv${curPage==='about'?' shown':''}"><div class="y">${h[0]}</div><div><h4>${L(h[1])}</h4><p>${L(h[2])}</p></div></div>`).join('');
   $('credits').innerHTML=Object.entries(META).filter(([k,m])=>m.file).map(([k,m])=>`<li>${L(LABEL[k])||k}: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(m.file)}" target="_blank" rel="noopener">${m.file.replace(/_/g,' ')}</a> — ${m.author}, ${m.license}</li>`).join('')
-    +`<li>${t('homeL')}: ${t('owner')}</li>`;
+    +`<li>${t('homeL')}: ${t('owner')}</li><li>${t('photo.lic')}</li>`;
 }
 
 function preselect(p,m){
